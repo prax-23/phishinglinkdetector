@@ -3,6 +3,7 @@
 # The user types a URL, clicks Check, and sees Safe or Phishing with confidence.
 # The look and the animations are in style.css.
 
+import html
 import os
 import random
 
@@ -184,6 +185,22 @@ if st.session_state.checked and url:
       </div>
     </div>
     """)
+
+    # ------------------------------------------------------------ Scan terminal
+    # A small "hacker terminal" that types out the real scan, line by line.
+    lines = [f"$ phishguard scan {url}", "> turning the URL into 7 numbers..."]
+    for name in FEATURE_NAMES:
+        mark = "[!]" if FEATURE_INFO[name][2](values[name]) else "[ok]"
+        lines.append(f"  {mark:5} {name:13} = {values[name]}")
+    lines.append("> asking 100 decision trees to vote...")
+    lines.append(f"> VERDICT: {'PHISHING' if is_phishing else 'SAFE'} ({confidence:.1f}% confidence)")
+    term_rows = "".join(
+        f'<div class="term-line{" warn" if "[!]" in line else ""}{" final " + kind if "VERDICT" in line else ""}" '
+        f'style="--i:{i}; --w:{len(line) + 1}ch">{html.escape(line)}</div>'
+        for i, line in enumerate(lines)
+    )
+    st.html(f'<div class="terminal"><div class="term-bar"><span></span><span></span><span></span>'
+            f'<b>scan.log</b></div>{term_rows}</div>')
 
     # ------------------------------------------------------------ 3. Feature cards
     st.html('<div class="section-title reveal">🧩 What the model looked at</div>'

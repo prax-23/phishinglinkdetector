@@ -48,7 +48,7 @@ html, body { background: linear-gradient(120deg, var(--bg-1), var(--bg-2)); }
 /* The hacker face (drawing in static/hacker.svg).
    While you scroll to the middle it zooms IN and turns RED (danger!),
    then zooms back OUT and turns green again at the end. */
-.hacker { position: absolute; right: -4vw; top: 10vh; width: min(55vw, 620px); aspect-ratio: 400 / 440;
+.hacker { position: absolute; right: -14vw; top: 4vh; width: min(78vw, 980px); aspect-ratio: 800 / 600;
   background: url("app/static/hacker.svg") center / contain no-repeat;
   animation: hacker-zoom linear both; animation-timeline: --page; }
 @keyframes hacker-zoom {
@@ -186,6 +186,24 @@ html, body { background: linear-gradient(120deg, var(--bg-1), var(--bg-2)); }
 .chip { display: inline-block; padding: .3rem .8rem; border-radius: 999px; font-size: .85rem; font-weight: 700;
   background: var(--blue-soft); color: var(--text); margin: .15rem .3rem .15rem 0; }
 
+/* ---------- Scan terminal (types out the scan line by line) ---------- */
+.terminal { margin-top: 1rem; background: #010402; border: 1px solid var(--line); border-radius: 16px;
+  padding: 0 1.1rem 1rem; font: 14px/1.7 "JetBrains Mono", monospace; color: var(--good);
+  box-shadow: inset 0 0 40px rgba(0,230,118,.08); overflow-x: auto; }
+.term-bar { display: flex; align-items: center; gap: 6px; padding: .6rem 0; margin-bottom: .4rem;
+  border-bottom: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+.term-bar span { width: 11px; height: 11px; border-radius: 50%; background: var(--bad); }
+.term-bar span:nth-child(2) { background: var(--warn); }
+.term-bar span:nth-child(3) { background: var(--good); }
+.term-bar b { margin-left: .5rem; font-weight: 500; }
+/* Each line starts with width 0 and "types" to its full length, one after another. */
+.term-line { white-space: pre; overflow: hidden; width: 0;
+  animation: type .45s steps(30, end) forwards; animation-delay: calc(var(--i) * .3s + .6s); }
+@keyframes type { to { width: var(--w); } }
+.term-line.warn { color: var(--warn); }
+.term-line.final { font-weight: 800; }
+.term-line.final.phishing { color: var(--bad); }
+
 /* ---------- Feature cards ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 1.1rem 1.2rem;
@@ -284,7 +302,7 @@ html, body { background: linear-gradient(120deg, var(--bg-1), var(--bg-2)); }
   .badge-round { width: 48px; height: 48px; }
   .pill { padding: .8rem 1.3rem; font-size: .95rem; }
   .hero-title { margin-top: 2rem; }
-  .hacker { width: 110vw; right: -35vw; top: 32vh; }
+  .hacker { width: 150vw; right: -45vw; top: 34vh; }
   .timeline { height: 46px; bottom: 10px; }
   .matrix { grid-template-columns: 80px 1fr 1fr; }
   .bar-row { grid-template-columns: 90px 1fr 48px; }

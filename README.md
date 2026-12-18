@@ -19,6 +19,7 @@ streamlit run app.py
 - A dark "hacker" theme with falling green code.
 - Check any link, or tap one of 4 example links.
 - A big result card with an animated confidence ring.
+- A "scan.log" terminal that types out the real scan, line by line.
 - 7 "clue" cards that show what the model looked at, with warning signs in yellow.
 - A history table of every link you checked (sortable).
 - "Play with the model": sliders to build a pretend URL and see the answer change live.
