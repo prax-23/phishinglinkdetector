@@ -22,7 +22,8 @@ streamlit run app.py
 - A history table of every link you checked (sortable).
 - "Play with the model": sliders to build a pretend URL and see the answer change live.
 - A model report: confusion matrix and which clues matter most.
-- Scroll animations: sections slide and fade in as you scroll (Chrome and Edge).
+- Scroll animations (Chrome and Edge): the background globe zooms in and out, sections zoom in
+  as they appear, and a dot timeline at the bottom fills up. Click a dot to jump to a section.
 
 Screenshots and a short scroll video are in the `screenshots/` folder.
 

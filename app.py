@@ -83,14 +83,29 @@ def predict(url):
 # ---------------------------------------------------------------- 1. Hero
 accuracy = saved["accuracy"] * 100
 st.html(f"""
-<div class="scroll-bar"></div>
-<div class="bg"><div class="bg-grid"></div><div class="ring"></div>
-  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
-<div class="hero">
-  <span class="hero-icon">🛡️</span>
-  <div class="hero-title">Phishing Link Detector</div>
+<div class="bg">
+  <div class="globe"></div>
+  <span class="tri t1"></span><span class="tri t2"></span><span class="tri t3"></span>
+  <span class="tri t4"></span><span class="tri t5"></span>
+</div>
+<nav class="timeline" aria-label="Sections">
+  <div class="tl-line"><div class="tl-fill"></div></div>
+  <a href="#sec-top"    class="tl-dot d0"><span>Start</span></a>
+  <a href="#sec-check"  class="tl-dot d1"><span>Check</span></a>
+  <a href="#sec-play"   class="tl-dot d2"><span>Play</span></a>
+  <a href="#sec-how"    class="tl-dot d3"><span>How</span></a>
+  <a href="#sec-report" class="tl-dot d4"><span>Report</span></a>
+</nav>
+<div class="hero" id="sec-top">
+  <div class="hero-bar">
+    <div class="brand"><div class="brand-big">PHISH<span>GUARD</span></div>
+      <div class="brand-small">for <i>safe links</i></div></div>
+    <div class="hero-actions"><span class="badge-round">AI</span>
+      <a class="pill" href="#sec-check">Check a link <i>now</i></a></div>
+  </div>
+  <div class="hero-title">Is this link <span class="hl">safe</span>,<br>or is it <span class="hl bad">phishing</span>?</div>
   <div class="hero-sub">Paste any link. A Random Forest model checks 7 clues in the URL
-  and tells you if it looks <b>safe</b> or like <b>phishing</b>.</div>
+  and tells you the answer with a confidence score.</div>
   <div class="stats">
     <div class="stat"><div class="stat-value"><span class="count" style="--target:{int(accuracy)}"></span>.{int(round(accuracy % 1 * 100)):02d}%</div>
       <div class="stat-label">accuracy on unseen URLs</div></div>
@@ -99,11 +114,13 @@ st.html(f"""
     <div class="stat"><div class="stat-value"><span class="count" style="--target:{len(FEATURE_NAMES)}"></span></div>
       <div class="stat-label">clues checked per URL</div></div>
   </div>
+  <div class="scroll-hint">Scroll to explore ↓</div>
 </div>
 """)
 
+
 # ---------------------------------------------------------------- 2. Check a URL
-st.html('<div class="section-title reveal">🔍 Check a link</div>'
+st.html('<div class="section-title reveal" id="sec-check">🔍 Check a link</div>'
         '<div class="section-sub reveal">Type a URL, or tap an example below.</div>')
 
 with st.container(key="reveal-check"):
@@ -197,7 +214,7 @@ if st.session_state.history:
             st.rerun()
 
 # ---------------------------------------------------------------- 5. Play with the model
-st.html('<div class="section-title reveal">🎛️ Play with the model</div>'
+st.html('<div class="section-title reveal" id="sec-play">🎛️ Play with the model</div>'
         '<div class="section-sub reveal">Move the sliders to build a "pretend" URL '
         'and watch the model change its mind. This shows what it learned.</div>')
 with st.container(key="reveal-play", border=True):
@@ -218,7 +235,7 @@ with st.container(key="reveal-play", border=True):
 
 # ---------------------------------------------------------------- 6. How it works
 st.html("""
-<div class="section-title reveal">⚙️ How it works</div>
+<div class="section-title reveal" id="sec-how">⚙️ How it works</div>
 <div class="section-sub reveal">From a link to an answer in 4 steps.</div>
 <div class="steps">
   <div class="step reveal from-right" data-n="1"><div class="step-title">You paste a URL</div>
@@ -235,7 +252,7 @@ st.html("""
 # ---------------------------------------------------------------- 7. Model report
 m = saved["confusion_matrix"]
 st.html(f"""
-<div class="section-title reveal">📊 Model report</div>
+<div class="section-title reveal" id="sec-report">📊 Model report</div>
 <div class="section-sub reveal">Tested on {saved['test_size']:,} URLs the model never saw during training.</div>
 <div class="matrix reveal">
   <div></div><div class="m-head">model said <b>Safe</b></div><div class="m-head">model said <b>Phishing</b></div>
