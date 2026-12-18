@@ -1,0 +1,10 @@
+https://google.com
+   perceive: {'length': 18, 'dot_count': 1, 'has_at': 0, 'has_https': 1, 'has_ip': 0, 'digit_count': 0, 'hyphen_count': 0}  words: []
+   think:    forest 0.7% phishing (0/10 trees), neural net 2.6%, expert: SAFE (by default), fuzzy risk 10.0 LOW
+   act:      SAFE (99.3%) - This link looks normal. Still, stay careful with passwords.
+
+http://192.168.1.1/login@bank
+   perceive: {'length': 29, 'dot_count': 3, 'has_at': 1, 'has_https': 0, 'has_ip': 1, 'digit_count': 8, 'hyphen_count': 0}  words: ['login', 'bank']
+   think:    forest 100.0% phishing (10/10 trees), neural net 100.0%, expert: PHISHING, fuzzy risk 90.0 HIGH
+   act:      PHISHING (100.0%) - Do not open this link or type a password on it.
+

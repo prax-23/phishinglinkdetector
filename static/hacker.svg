@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <!-- Background art for app.py: a hooded hacker whose face is made of green code,
+       sitting in front of monitors. Drawn for this project, no outside images. -->
+  <defs>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+    <radialGradient id="hoodShade" cx="50%" cy="35%" r="65%">
+      <stop offset="0" stop-color="#1b2124"/><stop offset="1" stop-color="#07090a"/>
+    </radialGradient>
+    <radialGradient id="faceFade" cx="50%" cy="50%" r="55%">
+      <stop offset="0" stop-color="#fff"/><stop offset=".75" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <!-- Where the code is visible: a forehead band and a mask over the lower face, with eye holes. -->
+    <mask id="faceMask">
+      <rect width="800" height="600" fill="#000"/>
+      <path d="M322,165 Q400,120 478,165 L482,215 Q400,200 318,215 Z" fill="url(#faceFade)"/>
+      <path d="M300,232 Q400,212 500,232 L494,300 Q480,370 400,412 Q320,370 306,300 Z" fill="url(#faceFade)"/>
+      <path d="M314,256 Q352,236 394,262 Q356,284 318,272 Z" fill="#000"/>
+      <path d="M486,256 Q448,236 406,262 Q444,284 482,272 Z" fill="#000"/>
+      <path d="M392,300 L400,280 L408,300 Q400,312 392,300 Z" fill="#333"/>
+      <path d="M352,352 Q400,372 448,352 L448,358 Q400,380 352,358 Z" fill="#222"/>
+    </mask>
+  </defs>
+  <style>
+    .screen { fill: #0c2224; stroke: #2a4b4f; stroke-width: 2; }
+    .bar1 { fill: #2fd17a; opacity: .55; }
+    .bar2 { fill: #7fd7d0; opacity: .35; }
+    .code { fill: #3dff86; font: 700 11px monospace; }
+    .row  { animation: slide 9s linear infinite; }
+    .row.back { animation-direction: reverse; animation-duration: 12s; }
+    .flick { animation: flick 4s infinite; }
+    @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-120px); } }
+    @keyframes flick { 0%, 100% { opacity: 1; } 47% { opacity: 1; } 48% { opacity: .5; } 50% { opacity: 1; } }
+  </style>
+  <g opacity=".8">
+    <rect x="10" y="190" width="190" height="150" rx="8" class="screen"/>
+    <rect x="22" y="204" width="128" height="5" rx="2" class="bar1"/>
+    <rect x="22" y="215" width="141" height="5" rx="2" class="bar1"/>
+    <rect x="22" y="226" width="75" height="5" rx="2" class="bar1"/>
+    <rect x="22" y="237" width="60" height="5" rx="2" class="bar2"/>
+    <rect x="22" y="248" width="116" height="5" rx="2" class="bar1"/>
+    <rect x="22" y="259" width="101" height="5" rx="2" class="bar1"/>
+    <rect x="22" y="270" width="58" height="5" rx="2" class="bar1"/>
+    <rect x="22" y="281" width="111" height="5" rx="2" class="bar1"/>
+    <rect x="22" y="292" width="118" height="5" rx="2" class="bar1"/>
+    <rect x="22" y="303" width="130" height="5" rx="2" class="bar2"/>
+    <rect x="22" y="314" width="100" height="5" rx="2" class="bar1"/>
+    <rect x="22" y="325" width="122" height="5" rx="2" class="bar1"/>
+    <rect x="10" y="190" width="190" height="150" rx="8" fill="#3dff86" opacity=".05" filter="url(#soft)"/>
+    <rect x="215" y="210" width="150" height="120" rx="8" class="screen"/>
+    <rect x="227" y="224" width="37" height="5" rx="2" class="bar2"/>
+    <rect x="227" y="235" width="57" height="5" rx="2" class="bar2"/>
+    <rect x="227" y="246" width="80" height="5" rx="2" class="bar1"/>
+    <rect x="227" y="257" width="64" height="5" rx="2" class="bar2"/>
+    <rect x="227" y="268" width="80" height="5" rx="2" class="bar1"/>
+    <rect x="227" y="279" width="85" height="5" rx="2" class="bar1"/>
+    <rect x="227" y="290" width="81" height="5" rx="2" class="bar1"/>
+    <rect x="227" y="301" width="42" height="5" rx="2" class="bar2"/>
+    <rect x="227" y="312" width="105" height="5" rx="2" class="bar1"/>
+    <rect x="215" y="210" width="150" height="120" rx="8" fill="#3dff86" opacity=".05" filter="url(#soft)"/>
+    <rect x="250" y="40" width="170" height="120" rx="8" class="screen"/>
+    <rect x="262" y="54" width="90" height="5" rx="2" class="bar1"/>
+    <rect x="262" y="65" width="79" height="5" rx="2" class="bar2"/>
+    <rect x="262" y="76" width="121" height="5" rx="2" class="bar2"/>
+    <rect x="262" y="87" width="88" height="5" rx="2" class="bar1"/>
+    <rect x="262" y="98" width="132" height="5" rx="2" class="bar1"/>
+    <rect x="262" y="109" width="126" height="5" rx="2" class="bar1"/>
+    <rect x="262" y="120" width="79" height="5" rx="2" class="bar2"/>
+    <rect x="262" y="131" width="71" height="5" rx="2" class="bar2"/>
+    <rect x="262" y="142" width="90" height="5" rx="2" class="bar1"/>
+    <rect x="250" y="40" width="170" height="120" rx="8" fill="#3dff86" opacity=".05" filter="url(#soft)"/>
+    <rect x="440" y="30" width="180" height="130" rx="8" class="screen"/>
+    <rect x="452" y="44" width="126" height="5" rx="2" class="bar2"/>
+    <rect x="452" y="55" width="65" height="5" rx="2" class="bar1"/>
+    <rect x="452" y="66" width="71" height="5" rx="2" class="bar2"/>
+    <rect x="452" y="77" width="134" height="5" rx="2" class="bar2"/>
+    <rect x="452" y="88" width="127" height="5" rx="2" class="bar1"/>
+    <rect x="452" y="99" width="126" height="5" rx="2" class="bar1"/>
+    <rect x="452" y="110" width="138" height="5" rx="2" class="bar1"/>
+    <rect x="452" y="121" width="104" height="5" rx="2" class="bar1"/>
+    <rect x="452" y="132" width="126" height="5" rx="2" class="bar2"/>
+    <rect x="452" y="143" width="73" height="5" rx="2" class="bar2"/>
+    <rect x="440" y="30" width="180" height="130" rx="8" fill="#3dff86" opacity=".05" filter="url(#soft)"/>
+    <rect x="600" y="190" width="190" height="150" rx="8" class="screen"/>
+    <rect x="612" y="204" width="145" height="5" rx="2" class="bar2"/>
+    <rect x="612" y="215" width="76" height="5" rx="2" class="bar2"/>
+    <rect x="612" y="226" width="150" height="5" rx="2" class="bar1"/>
+    <rect x="612" y="237" width="81" height="5" rx="2" class="bar1"/>
+    <rect x="612" y="248" width="119" height="5" rx="2" class="bar2"/>
+    <rect x="612" y="259" width="87" height="5" rx="2" class="bar1"/>
+    <rect x="612" y="270" width="110" height="5" rx="2" class="bar1"/>
+    <rect x="612" y="281" width="129" height="5" rx="2" class="bar1"/>
+    <rect x="612" y="292" width="80" height="5" rx="2" class="bar1"/>
+    <rect x="612" y="303" width="142" height="5" rx="2" class="bar1"/>
+    <rect x="612" y="314" width="80" height="5" rx="2" class="bar2"/>
+    <rect x="612" y="325" width="101" height="5" rx="2" class="bar2"/>
+    <rect x="600" y="190" width="190" height="150" rx="8" fill="#3dff86" opacity=".05" filter="url(#soft)"/>
+    <rect x="450" y="210" width="150" height="120" rx="8" class="screen"/>
+    <rect x="462" y="224" width="88" height="5" rx="2" class="bar1"/>
+    <rect x="462" y="235" width="54" height="5" rx="2" class="bar1"/>
+    <rect x="462" y="246" width="48" height="5" rx="2" class="bar2"/>
+    <rect x="462" y="257" width="51" height="5" rx="2" class="bar1"/>
+    <rect x="462" y="268" width="57" height="5" rx="2" class="bar2"/>
+    <rect x="462" y="279" width="91" height="5" rx="2" class="bar1"/>
+    <rect x="462" y="290" width="86" height="5" rx="2" class="bar1"/>
+    <rect x="462" y="301" width="96" height="5" rx="2" class="bar1"/>
+    <rect x="462" y="312" width="107" height="5" rx="2" class="bar2"/>
+    <rect x="450" y="210" width="150" height="120" rx="8" fill="#3dff86" opacity=".05" filter="url(#soft)"/>
+  </g>
+  <path d="M90,600 C110,470 230,430 300,420 L500,420 C570,430 690,470 710,600 Z" fill="url(#hoodShade)"/>
+  <path d="M400,60 C300,60 245,140 240,240 C236,330 262,400 320,440 L480,440 C538,400 564,330 560,240 C555,140 500,60 400,60 Z" fill="url(#hoodShade)"/>
+  <path d="M400,60 C300,60 245,140 240,240 C236,330 262,400 320,440" fill="none" stroke="#2a3236" stroke-width="3"/>
+  <path d="M400,60 C500,60 555,140 560,240 C564,330 538,400 480,440" fill="none" stroke="#2a3236" stroke-width="3"/>
+  <ellipse cx="400" cy="275" rx="118" ry="160" fill="#020303"/>
+  <g mask="url(#faceMask)" filter="url(#glow)" class="flick">
+    <text x="250" y="132" class="code row">if ping key } ping root 1010 phish() 1010 null scan } 0101 hash</text>
+    <text x="250" y="144" class="code row back">ssl &amp;&amp; if key key phish() :: 1010 ssl :: } null 0101 login</text>
+    <text x="250" y="156" class="code row">null :: #! http:// 0x1F =&gt; 1010 ssl root 1010 :: if #! scan</text>
+    <text x="250" y="168" class="code row back">ip if } =&gt; login %20 0101 @ (url) @ 443 { { key</text>
+    <text x="250" y="180" class="code row">ip login { 1010 root 1010 0x1F 0x1F ping ip root ssl phish() ::</text>
+    <text x="250" y="192" class="code row back">#! hash http:// root 1010 key &lt;a&gt; http:// &lt;a&gt; 0101 dns ping null =&gt;</text>
+    <text x="250" y="204" class="code row">&amp;&amp; :: &amp;&amp; } @ @ { scan if 443 root @ 443 @</text>
+    <text x="250" y="216" class="code row back">if { &lt;a&gt; null (url) @ { (url) scan { :: @ phish() ping</text>
+    <text x="250" y="228" class="code row">ip http:// root 0x1F key 443 443 ip @ %20 ip %20 hash http://</text>
+    <text x="250" y="240" class="code row back">} } ping hash =&gt; hash hash &amp;&amp; key (url) ping null null }</text>
+    <text x="250" y="252" class="code row">(url) dns key scan %20 } @ http:// http:// root &amp;&amp; 0x1F hash ssl</text>
+    <text x="250" y="264" class="code row back">phish() &amp;&amp; @ { &amp;&amp; %20 root } (url) null root login if {</text>
+    <text x="250" y="276" class="code row">1010 @ ssl hash ip ip http:// dns (url) ssl dns if dns phish()</text>
+    <text x="250" y="288" class="code row back">%20 %20 &amp;&amp; 0101 hash &lt;a&gt; key %20 root ping &lt;a&gt; ip 0x1F http://</text>
+    <text x="250" y="300" class="code row">0101 http:// (url) 443 key root (url) key scan (url) (url) 443 ip ::</text>
+    <text x="250" y="312" class="code row back">:: ssl (url) :: { ssl { #! { ping @ dns } 443</text>
+    <text x="250" y="324" class="code row">@ 443 #! (url) #! { hash ping 443 443 :: scan phish() http://</text>
+    <text x="250" y="336" class="code row back">ping &lt;a&gt; scan @ phish() dns 0x1F ping null 0101 &amp;&amp; scan 1010 {</text>
+    <text x="250" y="348" class="code row">if &amp;&amp; #! 443 } { root http:// :: phish() 0x1F =&gt; { @</text>
+    <text x="250" y="360" class="code row back">=&gt; 0101 ssl &amp;&amp; login root &lt;a&gt; 0101 #! %20 null :: if ping</text>
+    <text x="250" y="372" class="code row">login root 0101 ping } 0x1F phish() } } key root 0x1F phish() 0101</text>
+    <text x="250" y="384" class="code row back">#! http:// &lt;a&gt; scan http:// ping null phish() :: ip phish() (url) { null</text>
+    <text x="250" y="396" class="code row">hash login phish() (url) if scan 1010 0x1F null phish() ssl key &amp;&amp; root</text>
+    <text x="250" y="408" class="code row back">&lt;a&gt; hash root if } { &lt;a&gt; 0x1F root (url) login =&gt; 443 root</text>
+  </g>
+  <rect x="0" y="560" width="800" height="40" fill="#0b0f10"/>
+  <ellipse cx="290" cy="560" rx="70" ry="22" fill="#14191b"/>
+  <ellipse cx="510" cy="560" rx="70" ry="22" fill="#14191b"/>
+</svg>

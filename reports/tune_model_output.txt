@@ -1,0 +1,10 @@
+Start: trees= 10, depth= 2  accuracy=0.8827
+Move:  trees= 10, depth= 4  accuracy=0.9300
+Move:  trees= 10, depth= 6  accuracy=0.9396
+Move:  trees= 10, depth= 8  accuracy=0.9438
+Move:  trees= 10, depth=12  accuracy=0.9522
+Move:  trees= 10, depth=16  accuracy=0.9581
+No better neighbour. Stop (peak reached).
+
+Best: trees= 10, depth=16  (tested 13 of 42 states)
+Saved reports/tuning.json

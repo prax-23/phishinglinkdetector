@@ -1,0 +1,407 @@
+/* style.css
+   The look of the app: colours, cards and animations.
+   app.py loads this file. Only plain CSS, no extra libraries.
+   Style: dark "hacker" theme with neon green, falling green code,
+   a hooded hacker face that zooms (and turns red) while you scroll,
+   and a dot timeline at the bottom. */
+
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap");
+
+:root {
+  --bg-1: #020604;     /* almost black */
+  --bg-2: #06150e;     /* very dark green */
+  --card: #0a130f;
+  --line: #1c3a2b;
+  --text: #d8ffe9;     /* light green-white */
+  --muted: #7fa894;
+  --blue: #00e676;     /* main accent: neon green (name kept so the rest of the file stays the same) */
+  --blue-soft: #0f2a1d;
+  --good: #00e676;     /* safe */
+  --warn: #fbb315;     /* warning sign */
+  --bad: #ff4d5e;      /* phishing */
+  --pink: #ff2e63;     /* timeline dots */
+}
+
+/* ---------- Numbers that can be animated ---------- */
+@property --p   { syntax: "<number>";  inherits: false; initial-value: 0; }
+@property --num { syntax: "<integer>"; inherits: false; initial-value: 0; }
+
+/* ---------- Page ---------- */
+html, body { background: linear-gradient(120deg, var(--bg-1), var(--bg-2)); }
+.stApp, .stMain, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background: transparent; }
+.block-container { max-width: 960px; padding-top: 1.5rem; padding-bottom: 7rem; }
+.stApp, .stApp p, .stApp label { font-family: "Plus Jakarta Sans", sans-serif; }
+/* Headings and numbers use a "computer terminal" font. */
+.hero-title, .section-title, .brand-big, .brand-small, .stat-value, .verdict, .gauge-num, .card-value, .m-num,
+.pill, .badge-round, .step-title {
+  font-family: "JetBrains Mono", monospace; }
+
+/* The page scrolls inside Streamlit's main box (.stMain).
+   We give that scroll a name (--page), so other things can follow it. */
+.stMain, [data-testid="stMain"] { scroll-timeline: --page block; scroll-behavior: smooth; }
+
+/* ---------- Background: hacker face + code rain ---------- */
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: radial-gradient(circle at 75% 40%, #0b2a1b 0%, transparent 55%),
+              linear-gradient(160deg, var(--bg-1), var(--bg-2)); }
+
+/* The hacker face (drawing in static/hacker.svg).
+   While you scroll to the middle it zooms IN and turns RED (danger!),
+   then zooms back OUT and turns green again at the end. */
+.hacker { position: absolute; right: -14vw; top: 4vh; width: min(78vw, 980px); aspect-ratio: 800 / 600;
+  background: url("app/static/hacker.svg") center / contain no-repeat;
+  animation: hacker-zoom linear both; animation-timeline: --page; }
+@keyframes hacker-zoom {
+  0%   { transform: scale(1)   translateY(0);    filter: drop-shadow(0 0 30px rgba(0,230,118,.35)); opacity: .9; }
+  50%  { transform: scale(1.7) translateY(12vh); filter: drop-shadow(0 0 40px rgba(255,46,99,.6)) hue-rotate(-150deg); opacity: .55; }
+  100% { transform: scale(.9)  translateY(-4vh); filter: drop-shadow(0 0 30px rgba(0,230,118,.35)); opacity: .8; }
+}
+
+/* Falling green 0s and 1s ("code rain"). Each column is a line of text
+   turned on its side, moving from the top to the bottom forever. */
+.rain { position: absolute; top: -100%; writing-mode: vertical-rl; text-orientation: upright;
+  font: 15px/1 "JetBrains Mono", monospace; letter-spacing: 4px; color: #00e676; opacity: .18;
+  text-shadow: 0 0 8px #00e676; animation: fall linear infinite; }
+@keyframes fall { to { transform: translateY(200vh); } }
+
+/* Thin lines like an old computer screen. */
+.scanlines { position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 1px, transparent 1px 3px); }
+
+/* ---------- Dot timeline at the bottom ----------
+   The line fills up as you scroll. Each dot lights up when you reach its part.
+   Click a dot to jump to that section. */
+.timeline { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 999;
+  width: min(92vw, 720px); height: 54px; display: flex; justify-content: space-between; align-items: center;
+  padding: 0 22px; border-radius: 999px; background: rgba(5,14,10,.85); border: 1px solid var(--line);
+  backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,230,118,.15); }
+.tl-line { position: absolute; left: 34px; right: 34px; top: 50%; height: 2px; background: var(--line); }
+.tl-fill { height: 100%; background: var(--blue); transform-origin: left; transform: scaleX(0);
+  animation: tl-fill linear both; animation-timeline: --page; }
+@keyframes tl-fill { to { transform: scaleX(1); } }
+.tl-dot { position: relative; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--card); border: 2px solid var(--pink); text-decoration: none;
+  animation: dot-on linear both; animation-timeline: --page; }
+.tl-dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+.tl-dot span { position: absolute; bottom: 30px; font-size: .75rem; font-weight: 700; color: var(--muted);
+  white-space: nowrap; opacity: 0; transition: opacity .2s; }
+.tl-dot:hover span { opacity: 1; }
+.tl-dot:hover { box-shadow: 0 0 0 6px rgba(0,230,118,.15); }
+/* Each dot follows its OWN section: it lights up when that section's title
+   reaches the middle of the screen (so it works however long the page is). */
+.stApp { timeline-scope: --s0, --s1, --s2, --s3, --s4, --s5, --s6; }
+#sec-top    { view-timeline: --s0 block; }
+#sec-check  { view-timeline: --s1 block; }
+#sec-play   { view-timeline: --s2 block; }
+#sec-ai     { view-timeline: --s3 block; }
+#sec-how    { view-timeline: --s4 block; }
+#sec-report { view-timeline: --s5 block; }
+#sec-proof  { view-timeline: --s6 block; }
+.tl-dot.d0 { animation-timeline: --s0; animation-range: cover 0% cover 1%; }
+.tl-dot.d1 { animation-timeline: --s1; animation-range: cover 48% cover 52%; }
+.tl-dot.d2 { animation-timeline: --s2; animation-range: cover 48% cover 52%; }
+.tl-dot.d3 { animation-timeline: --s3; animation-range: cover 48% cover 52%; }
+.tl-dot.d4 { animation-timeline: --s4; animation-range: cover 48% cover 52%; }
+.tl-dot.d5 { animation-timeline: --s5; animation-range: cover 48% cover 52%; }
+.tl-dot.d6 { animation-timeline: --s6; animation-range: cover 48% cover 52%; }
+@keyframes dot-on { to { background: var(--blue); border-color: var(--blue); scale: 1.25;
+  box-shadow: 0 0 0 6px rgba(0,230,118,.18); } }
+
+/* ---------- Hero (top of the page) ---------- */
+.hero { padding: 1.2rem 0 2rem; min-height: 78vh; display: flex; flex-direction: column; }
+.hero-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  animation: rise .8s ease-out both; }
+.brand-big { font-size: 2.6rem; font-weight: 800; color: var(--blue); letter-spacing: -1px; line-height: 1; }
+.brand-big span { color: var(--text); }
+.brand-small { font-weight: 700; color: var(--text); margin-top: .3rem; }
+.brand-small i { font-size: 1.3rem; font-weight: 800; }
+.hero-actions { display: flex; gap: .8rem; align-items: center; }
+.badge-round { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--blue); color: #021a0d; font-weight: 800; font-size: 1.1rem;
+  box-shadow: 0 8px 20px rgba(0,230,118,.35); }
+.pill { display: inline-block; padding: 1rem 1.8rem; border-radius: 999px; background: var(--blue);
+  color: #021a0d !important; text-decoration: none !important; font-weight: 800; font-size: 1.05rem;
+  box-shadow: 0 8px 20px rgba(0,230,118,.35); transition: transform .2s, box-shadow .2s; }
+.pill:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(0,230,118,.45); }
+
+.hero-title { font-size: clamp(2.3rem, 6vw, 4.2rem); font-weight: 800; color: var(--text);
+  line-height: 1.08; letter-spacing: -1.5px; margin: 3.5rem 0 1rem; animation: rise .9s .1s ease-out both; }
+.hl { color: var(--blue); position: relative; }
+.hl::after { content: ""; position: absolute; left: 0; right: 0; bottom: .06em; height: .14em;
+  background: currentColor; opacity: .25; border-radius: 4px; transform-origin: left;
+  animation: underline .8s .9s ease-out both; }
+.hl.bad { color: var(--bad); }
+@keyframes underline { from { transform: scaleX(0); } }
+.hero-sub { color: var(--muted); font-size: 1.15rem; max-width: 560px; animation: rise .9s .2s ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+.stats { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2rem; max-width: 640px; }
+.stat { flex: 1 1 160px; background: rgba(10,19,15,.85); border: 1px solid var(--line); border-radius: 20px; padding: 1rem 1.2rem;
+  box-shadow: 0 8px 24px rgba(0,230,118,.10); animation: rise .9s .35s ease-out both; }
+.stat-value { font-size: 2rem; font-weight: 800; color: var(--blue); }
+.stat-label { color: var(--muted); font-size: .9rem; }
+.scroll-hint { margin-top: auto; padding-top: 2rem; color: var(--muted); font-weight: 700;
+  animation: bob 1.8s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(8px); } }
+
+/* Blinking cursor after the small brand text */
+.cursor { animation: cursor 1s steps(1) infinite; }
+@keyframes cursor { 50% { opacity: 0; } }
+
+/* "Glitch" effect on the word phishing: two coloured copies jump around. */
+.glitch::before, .glitch::after { content: attr(data-text); position: absolute; left: 0; top: 0;
+  width: 100%; overflow: hidden; }
+.glitch::before { color: #00e5ff; animation: glitch-1 2.5s infinite steps(1); }
+.glitch::after  { color: #ff2e63; animation: glitch-2 3s infinite steps(1);
+  height: auto; bottom: auto; background: none; opacity: 1; transform: none; border-radius: 0; }
+@keyframes glitch-1 { 0%, 88%, 100% { clip-path: inset(0 0 100% 0); translate: 0; }
+  90% { clip-path: inset(10% 0 55% 0); translate: -4px 0; } 94% { clip-path: inset(60% 0 10% 0); translate: 3px 0; } }
+@keyframes glitch-2 { 0%, 84%, 100% { clip-path: inset(0 0 100% 0); translate: 0; }
+  86% { clip-path: inset(40% 0 30% 0); translate: 4px 0; } 92% { clip-path: inset(5% 0 75% 0); translate: -3px 0; } }
+
+/* Neon glow on the big title and brand */
+.hero-title { text-shadow: 0 0 24px rgba(0,230,118,.25); }
+.brand-big  { text-shadow: 0 0 18px rgba(0,230,118,.6); }
+
+/* Count-up numbers: the number goes from 0 to --target */
+.count { animation: count-up 1.6s .4s ease-out both; counter-reset: num var(--num); }
+.count::before { content: counter(num); }
+@keyframes count-up { from { --num: 0; } to { --num: var(--target); } }
+
+/* ---------- Section titles ---------- */
+.section-title { font-size: 2rem; font-weight: 800; color: var(--text); letter-spacing: -.5px;
+  margin: 3.5rem 0 .2rem; scroll-margin-top: 2rem; }
+.section-sub { color: var(--muted); margin-bottom: 1rem; }
+
+/* ---------- Result card ---------- */
+.result { border: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem; padding: 1.8rem;
+  border-radius: 26px; background: var(--card); box-shadow: 0 16px 40px rgba(0,230,118,.15);
+  animation: pop .5s ease-out both; }
+.result.safe     { outline: 3px solid var(--good); }
+.result.phishing { outline: 3px solid var(--bad); animation: pop .5s ease-out both, shake .5s .5s ease-in-out; }
+@keyframes pop { from { opacity: 0; transform: scale(.92); } }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+/* Round gauge: fills up to --target percent */
+.gauge { width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto;
+  background: conic-gradient(var(--color) calc(var(--p) * 1%), var(--blue-soft) 0);
+  animation: gauge-fill 1.2s ease-out both; }
+@keyframes gauge-fill { from { --p: 0; } to { --p: var(--target); } }
+.gauge-inner { width: 118px; height: 118px; border-radius: 50%; background: var(--card);
+  display: grid; place-items: center; text-align: center; }
+.gauge-num { font-size: 1.8rem; font-weight: 800; color: var(--text); }
+.gauge-label { color: var(--muted); font-size: .8rem; }
+.verdict { font-size: 2.4rem; font-weight: 800; }
+.verdict.safe { color: var(--good); }
+.verdict.phishing { color: var(--bad); }
+.result-url { color: var(--muted); word-break: break-all; margin: .2rem 0 .6rem; }
+.chip { display: inline-block; padding: .3rem .8rem; border-radius: 999px; font-size: .85rem; font-weight: 700;
+  background: var(--blue-soft); color: var(--text); margin: .15rem .3rem .15rem 0; }
+
+/* ---------- Scan terminal (types out the scan line by line) ---------- */
+.terminal { margin-top: 1rem; background: #010402; border: 1px solid var(--line); border-radius: 16px;
+  padding: 0 1.1rem 1rem; font: 14px/1.7 "JetBrains Mono", monospace; color: var(--good);
+  box-shadow: inset 0 0 40px rgba(0,230,118,.08); overflow-x: auto; }
+.term-bar { display: flex; align-items: center; gap: 6px; padding: .6rem 0; margin-bottom: .4rem;
+  border-bottom: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+.term-bar span { width: 11px; height: 11px; border-radius: 50%; background: var(--bad); }
+.term-bar span:nth-child(2) { background: var(--warn); }
+.term-bar span:nth-child(3) { background: var(--good); }
+.term-bar b { margin-left: .5rem; font-weight: 500; }
+/* Each line starts with width 0 and "types" to its full length, one after another. */
+.term-line { white-space: pre; overflow: hidden; width: 0;
+  animation: type .45s steps(30, end) forwards; animation-delay: calc(var(--i) * .3s + .6s); }
+@keyframes type { to { width: var(--w); } }
+.term-line.warn { color: var(--warn); }
+.term-line.final { font-weight: 800; }
+.term-line.final.phishing { color: var(--bad); }
+
+/* ---------- AI sections ("The AI behind this answer" and "AI concepts used") ---------- */
+.ai-box { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 1.2rem 1.3rem;
+  margin-bottom: 1rem; box-shadow: 0 8px 24px rgba(0,230,118,.08); }
+.unit { display: inline-block; font: 700 .72rem "JetBrains Mono", monospace; letter-spacing: .5px;
+  padding: .2rem .6rem; border-radius: 999px; background: rgba(0,230,118,.12); color: var(--good);
+  margin-bottom: .5rem; }
+.ai-title { font: 800 1.15rem "JetBrains Mono", monospace; color: var(--text); margin-bottom: .4rem; }
+.ai-text, .ai-sub { color: var(--muted); font-size: .92rem; margin-top: .3rem; }
+.ai-sub { margin-top: .9rem; }
+.ai-big { font: 800 1.6rem "JetBrains Mono", monospace; color: var(--text); margin: .3rem 0; }
+.ai-big.bad { color: var(--bad); }
+.ai-big.good { color: var(--good); }
+.ai-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.ai-grid .ai-box { margin-bottom: 0; }
+
+.agent-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: .6rem; margin-top: .6rem; }
+.agent-step { flex: 1 1 180px; background: var(--blue-soft); border-radius: 16px; padding: .8rem 1rem;
+  color: var(--text); font-size: .9rem; }
+.agent-arrow { align-self: center; color: var(--good); font-size: 1.4rem; animation: nudge 1.2s ease-in-out infinite; }
+@keyframes nudge { 50% { translate: 5px 0; } }
+
+.tokens { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .5rem; }
+.tok { font: 500 .85rem "JetBrains Mono", monospace; padding: .2rem .55rem; border-radius: 8px;
+  background: var(--blue-soft); color: var(--text); }
+.tok.bad { background: rgba(255,77,94,.18); color: var(--bad); outline: 1px solid var(--bad); }
+
+/* One small square per decision tree. They pop in one after another. */
+.votes { display: flex; flex-wrap: wrap; gap: 6px; margin: .6rem 0; }
+.vote { width: 26px; height: 26px; border-radius: 6px; animation: pop .4s ease-out both; }
+.vote { animation-delay: calc(var(--d, 0) * 1s); }
+.vote.p { background: var(--bad); box-shadow: 0 0 10px rgba(255,77,94,.5); }
+.vote.s { background: var(--good); box-shadow: 0 0 10px rgba(0,230,118,.4); }
+
+.fz-row { display: grid; grid-template-columns: 70px 1fr 40px; gap: .5rem; align-items: center;
+  font: 500 .8rem "JetBrains Mono", monospace; color: var(--muted); margin: .3rem 0; }
+.fz-track { height: 10px; background: var(--blue-soft); border-radius: 999px; overflow: hidden; }
+.fz-bar { height: 100%; border-radius: 999px; transform-origin: left; animation: grow-bar 1s ease-out both; }
+.fz-bar.low { background: var(--good); }
+.fz-bar.medium { background: var(--warn); }
+.fz-bar.high { background: var(--bad); }
+@keyframes grow-bar { from { transform: scaleX(0); } }
+
+.concepts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.concept { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 1rem 1.1rem;
+  display: flex; flex-direction: column; transition: translate .2s, border-color .2s; }
+.concept:hover { translate: 0 -4px; border-color: var(--good); }
+.concept code { margin-top: auto; padding-top: .7rem; color: var(--good); background: none; font-size: .82rem; }
+
+.bars.wide { max-width: none; }
+.bars.wide .bar-row { grid-template-columns: 230px 1fr 60px; }
+
+.climb { display: flex; flex-wrap: wrap; gap: .6rem; align-items: flex-end; }
+.climb-step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .6rem .8rem;
+  text-align: center; color: var(--muted); font-size: .8rem; position: relative;
+  margin-bottom: calc(var(--i) * 10px); animation: rise .5s ease-out both; animation-delay: calc(var(--i) * .15s); }
+.climb-step b { display: block; color: var(--good); font: 800 1rem "JetBrains Mono", monospace; }
+.climb-step:last-child { border-color: var(--good); box-shadow: 0 0 18px rgba(0,230,118,.3); }
+
+/* ---------- Project report & proof ---------- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+table.syllabus { width: 100%; border-collapse: collapse; font-size: .9rem; color: var(--text); }
+table.syllabus th { text-align: left; font: 700 .8rem "JetBrains Mono", monospace; color: var(--good);
+  padding: .7rem .9rem; border-bottom: 1px solid var(--line); background: rgba(0,230,118,.06); }
+table.syllabus td { padding: .55rem .9rem; border-bottom: 1px solid rgba(28,58,43,.6); vertical-align: top; }
+table.syllabus tr:last-child td { border-bottom: none; }
+table.syllabus tr:hover td { background: rgba(0,230,118,.05); }
+table.syllabus code { color: var(--good); background: none; font-size: .8rem; }
+table.syllabus.small { font-size: .85rem; border: 1px solid var(--line); border-radius: 12px; }
+.status { font: 700 .75rem "JetBrains Mono", monospace; padding: .15rem .55rem; border-radius: 999px; white-space: nowrap; }
+.status.yes { background: rgba(0,230,118,.15); color: var(--good); }
+.status.basic { background: rgba(251,179,21,.15); color: var(--warn); }
+.status.no { background: rgba(255,77,94,.12); color: var(--bad); }
+
+.cmp-row { display: grid; grid-template-columns: 110px 1fr 96px; gap: .6rem; align-items: center; margin: .45rem 0; }
+.cmp-bar { height: 7px; border-radius: 0 4px 4px 0; margin: 2px 0; transform-origin: left; animation: grow-bar 1s ease-out both; }
+.cmp-bar.s, .key.s { background: var(--good); }
+.cmp-bar.p, .key.p { background: var(--bad); }
+.key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin: 0 .2rem 0 .5rem; }
+
+/* ---------- Feature cards ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 1.1rem 1.2rem;
+  box-shadow: 0 8px 24px rgba(0,230,118,.10); transition: box-shadow .2s, translate .2s, rotate .2s; }
+.card:hover { translate: 0 -6px; rotate: -1deg; box-shadow: 0 16px 32px rgba(0,230,118,.2); }
+.card.flag { border-top: 5px solid var(--warn); }
+.card.ok   { border-top: 5px solid var(--good); }
+.card-top { display: flex; justify-content: space-between; align-items: center; }
+.card-icon { font-size: 1.5rem; }
+.card-value { font-size: 1.9rem; font-weight: 800; color: var(--text); }
+.card-name { font-weight: 800; color: var(--text); margin-top: .2rem; }
+.card-text { color: var(--muted); font-size: .88rem; margin-top: .3rem; }
+.tag { font-size: .75rem; font-weight: 700; padding: .2rem .6rem; border-radius: 999px; }
+.tag.flag { background: rgba(251,179,21,.12); color: var(--warn); }
+.tag.ok   { background: rgba(0,230,118,.12); color: var(--good); }
+
+/* ---------- "How it works" timeline ---------- */
+.steps { border-left: 2px dashed var(--pink); margin-left: .8rem; padding-left: 1.8rem; }
+.step { position: relative; margin-bottom: 1.4rem; background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+  padding: 1.1rem 1.3rem; box-shadow: 0 8px 24px rgba(0,230,118,.10); }
+.step::before { content: attr(data-n); position: absolute; left: -2.85rem; top: 1rem;
+  width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--blue); color: #021a0d; font-weight: 800; box-shadow: 0 0 0 5px rgba(255,46,99,.35); }
+.step-title { font-weight: 800; font-size: 1.05rem; color: var(--text); }
+.step-text { color: var(--muted); }
+
+/* ---------- Model report ---------- */
+.matrix { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 8px; max-width: 560px; }
+.m-head { color: var(--muted); font-size: .85rem; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; text-align: center; }
+.m-head b { display: block; color: var(--text); }
+.m-cell { border-radius: 18px; padding: 1rem; text-align: center; background: var(--card); border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgba(0,230,118,.10); }
+.m-cell.right { border-bottom: 5px solid var(--good); }
+.m-cell.wrong { border-bottom: 5px solid var(--bad); }
+.m-num { font-size: 1.7rem; font-weight: 800; color: var(--text); }
+.m-text { font-size: .8rem; color: var(--muted); }
+
+.bars { max-width: 640px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 1rem 1.2rem;
+  box-shadow: 0 8px 24px rgba(0,230,118,.10); }
+.bar-row { display: grid; grid-template-columns: 120px 1fr 54px; align-items: center; gap: .7rem; margin: .5rem 0; }
+.bar-name { color: var(--muted); font-size: .9rem; text-align: right; }
+.bar-track { height: 14px; }
+.bar { height: 100%; border-radius: 0 4px 4px 0; background: var(--blue); transform-origin: left; }
+.bar-row:hover .bar { filter: brightness(1.2); }
+.bar-val { font-size: .9rem; font-weight: 700; color: var(--text); }
+
+/* ---------- Streamlit buttons, inputs and boxes ---------- */
+.stButton > button { border-radius: 999px; font-weight: 700; transition: translate .15s, box-shadow .15s;
+  background: rgba(10,19,15,.9); border: 1px solid var(--line); color: var(--text); }
+.stButton > button:hover { translate: 0 -2px; box-shadow: 0 8px 20px rgba(0,230,118,.25);
+  border-color: var(--blue); color: var(--blue); }
+.stButton > button[kind="primary"] { background: var(--blue); color: #021a0d; border: none; padding: .7rem 1rem;
+  font-size: 1.05rem; box-shadow: 0 8px 20px rgba(0,230,118,.35); }
+.stButton > button[kind="primary"]:hover { color: #021a0d; }
+.stTextInput input { font-size: 1.1rem; padding: .9rem 1.2rem; }
+.stTextInput [data-baseweb="input"], .stTextInput [data-baseweb="base-input"] { border-radius: 999px; background: var(--card); }
+.st-key-reveal-play { background: rgba(10,19,15,.85); border: 1px solid var(--line); border-radius: 22px; }
+
+.footer { color: var(--muted); text-align: center; font-size: .85rem; margin: 3rem 0 1rem; }
+
+/* ---------- Scroll animations ----------
+   Things zoom and fade IN as they scroll into view,
+   and zoom a little OUT again as they leave at the top.
+   This uses CSS scroll-driven animations (Chrome, Edge). In other browsers
+   the content is simply shown without the animation. */
+@supports (animation-timeline: view()) {
+  .reveal, [class*="st-key-reveal"] {
+    animation-name: zoom-in, zoom-out;
+    animation-timing-function: linear; animation-fill-mode: both;
+    animation-timeline: view(), view();
+    animation-range: entry 0% entry 100%, exit 0% exit 100%;
+  }
+  .from-left  { animation-name: reveal-left,  zoom-out; }
+  .from-right { animation-name: reveal-right, zoom-out; }
+
+  /* Feature-importance bars grow from 0 when you scroll to them */
+  .bar { animation: grow linear both; animation-timeline: view(); animation-range: entry 20% entry 100%; }
+}
+/* zoom-in uses "opacity", "translate" and "scale"; zoom-out uses "filter" and "transform",
+   so the two never fight over the same property. */
+@keyframes zoom-in      { from { opacity: 0; translate: 0 60px; scale: .85; } }
+@keyframes zoom-out     { to   { filter: opacity(.3); transform: scale(.92); } }
+@keyframes reveal-left  { from { opacity: 0; translate: -80px 0; scale: .9; } }
+@keyframes reveal-right { from { opacity: 0; translate: 80px 0; scale: .9; } }
+@keyframes grow         { from { transform: scaleX(0); } }
+
+/* People who turn off motion in their system settings get no animations. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Small screens (phones) */
+@media (max-width: 600px) {
+  .brand-big { font-size: 2rem; }
+  .badge-round { width: 48px; height: 48px; }
+  .pill { padding: .8rem 1.3rem; font-size: .95rem; }
+  .hero-title { margin-top: 2rem; }
+  .hacker { width: 150vw; right: -45vw; top: 34vh; }
+  .timeline { height: 46px; bottom: 10px; }
+  .matrix { grid-template-columns: 80px 1fr 1fr; }
+  .bar-row { grid-template-columns: 90px 1fr 48px; }
+  .bars.wide .bar-row { grid-template-columns: 120px 1fr 52px; }
+  .agent-arrow { rotate: 90deg; width: 100%; text-align: center; }
+}
+
+/* Code boxes and open/close cards get a solid background so text is easy to read. */
+[data-testid="stCode"] pre, .stCode pre { background: #010402 !important; border: 1px solid var(--line); border-radius: 14px; }
+[data-testid="stExpander"] details { background: rgba(10,19,15,.94); border-color: var(--line) !important; border-radius: 16px; }
+[data-testid="stSelectbox"] [data-baseweb="select"] > div { background: var(--card); }

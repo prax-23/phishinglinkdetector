@@ -1,0 +1,15 @@
+# Streamlit theme: dark "hacker" look with neon green.
+[theme]
+base = "dark"
+primaryColor = "#00e676"
+backgroundColor = "#020604"
+secondaryBackgroundColor = "#0a130f"
+textColor = "#d8ffe9"
+
+[browser]
+# Do not send usage statistics.
+gatherUsageStats = false
+
+[server]
+# Lets the app use files in the "static" folder (the hacker face picture).
+enableStaticServing = true

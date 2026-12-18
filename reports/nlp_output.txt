@@ -1,0 +1,6 @@
+https://google.com
+   tokens:           ['https', 'google', 'com']
+   suspicious words: []
+http://paypal-secure-login-verify.com/account
+   tokens:           ['http', 'paypal', 'secure', 'login', 'verify', 'com', 'account']
+   suspicious words: ['secure', 'login', 'verify', 'account']

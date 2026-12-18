@@ -1,0 +1,41 @@
+{
+  "rows": 55233,
+  "safe": 40378,
+  "phishing": 14855,
+  "missing_values": 0,
+  "duplicate_urls": 0,
+  "data_types": {
+    "length": "numeric (count)",
+    "dot_count": "numeric (count)",
+    "has_at": "binary (0 or 1)",
+    "has_https": "binary (0 or 1)",
+    "has_ip": "binary (0 or 1)",
+    "digit_count": "numeric (count)",
+    "hyphen_count": "numeric (count)",
+    "label": "categorical target (0 = safe, 1 = phishing)"
+  },
+  "feature_means": {
+    "safe": {
+      "length": 103.32,
+      "dot_count": 1.82,
+      "has_at": 0.0,
+      "has_https": 0.17,
+      "has_ip": 0.0,
+      "digit_count": 13.24,
+      "hyphen_count": 5.64
+    },
+    "phishing": {
+      "length": 82.8,
+      "dot_count": 2.42,
+      "has_at": 0.04,
+      "has_https": 0.46,
+      "has_ip": 0.01,
+      "digit_count": 11.21,
+      "hyphen_count": 0.98
+    }
+  },
+  "short_urls": {
+    "safe": 2667,
+    "phishing": 249
+  }
+}
