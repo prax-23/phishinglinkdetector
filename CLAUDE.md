@@ -24,6 +24,8 @@ No other libraries.
 - `features.py` - turns a URL into numbers (features)
 - `train.py` - trains the model and saves `model.pkl`
 - `app.py` - the Streamlit app
+- `style.css` - the look and animations of the app (plain CSS)
+- `.streamlit/config.toml` - the app's dark theme
 - `requirements.txt` - the libraries to install
 - `README.md` - what the project does and how to run it
 

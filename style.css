@@ -1,0 +1,189 @@
+/* style.css
+   The look of the app: colours, cards and animations.
+   app.py loads this file. Only plain CSS, no extra libraries. */
+
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap");
+
+:root {
+  --bg: #0b1020;
+  --card: #141b2e;
+  --card-2: #1a2340;
+  --line: #26304d;
+  --text: #e8ecf4;
+  --muted: #9aa3b8;
+  --blue: #338ced;     /* main accent */
+  --good: #0aac23;     /* safe */
+  --warn: #fbb315;     /* warning sign */
+  --bad: #dc3c3d;      /* phishing */
+}
+
+/* ---------- Numbers that can be animated ---------- */
+@property --p   { syntax: "<number>";  inherits: false; initial-value: 0; }
+@property --num { syntax: "<integer>"; inherits: false; initial-value: 0; }
+
+/* ---------- Page ---------- */
+.block-container { max-width: 920px; padding-top: 2rem; }
+h1, h2, h3, .hero-title, .section-title { font-family: "Space Grotesk", sans-serif; }
+
+/* A thin bar at the top that fills up as you scroll down */
+.scroll-bar {
+  position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 1000;
+  background: linear-gradient(90deg, var(--blue), var(--good));
+  transform-origin: left; transform: scaleX(0);
+  animation: fill-bar linear both;
+  animation-timeline: scroll(nearest);
+}
+@keyframes fill-bar { to { transform: scaleX(1); } }
+
+/* ---------- Hero (top of the page) ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  padding: 2.6rem 2rem 2rem; border-radius: 24px;
+  background: radial-gradient(circle at 15% 20%, #1d3a7a 0%, transparent 55%),
+              radial-gradient(circle at 85% 80%, #3a1640 0%, transparent 50%),
+              var(--card);
+  border: 1px solid var(--line);
+}
+/* A soft "scanner" light that moves across the hero */
+.hero::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(51,140,237,.18) 50%, transparent 70%);
+  animation: scan 4s ease-in-out infinite;
+}
+@keyframes scan { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+.hero-icon { font-size: 3rem; animation: float 3s ease-in-out infinite; display: inline-block; }
+@keyframes float { 50% { transform: translateY(-8px); } }
+.hero-title { font-size: 2.6rem; font-weight: 700; margin: .4rem 0; line-height: 1.15;
+  animation: rise .8s ease-out both; }
+.hero-sub { color: var(--muted); font-size: 1.1rem; animation: rise .8s .15s ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+
+.stats { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.4rem; position: relative; z-index: 1; }
+.stat { flex: 1 1 160px; background: rgba(11,16,32,.6); border: 1px solid var(--line);
+  border-radius: 16px; padding: .9rem 1rem; animation: rise .8s .3s ease-out both; }
+.stat-value { font-family: "Space Grotesk", sans-serif; font-size: 1.9rem; font-weight: 700; }
+.stat-label { color: var(--muted); font-size: .9rem; }
+
+/* Count-up numbers: the number goes from 0 to --target */
+.count { animation: count-up 1.6s .3s ease-out both; counter-reset: num var(--num); }
+.count::before { content: counter(num); }
+@keyframes count-up { from { --num: 0; } to { --num: var(--target); } }
+
+/* ---------- Section titles ---------- */
+.section-title { font-size: 1.7rem; font-weight: 700; margin: 2.8rem 0 .2rem; }
+.section-sub { color: var(--muted); margin-bottom: 1rem; }
+
+/* ---------- Result card ---------- */
+.result { display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem;
+  padding: 1.6rem; border-radius: 22px; border: 1px solid var(--line);
+  background: var(--card); animation: pop .5s ease-out both; }
+.result.safe     { box-shadow: 0 0 0 1px var(--good), 0 0 40px rgba(10,172,35,.25); }
+.result.phishing { box-shadow: 0 0 0 1px var(--bad),  0 0 40px rgba(220,60,61,.30);
+  animation: pop .5s ease-out both, shake .5s .5s ease-in-out; }
+@keyframes pop { from { opacity: 0; transform: scale(.92); } }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+/* Round gauge: fills up to --target percent */
+.gauge { --size: 150px; width: var(--size); height: var(--size); border-radius: 50%;
+  display: grid; place-items: center; flex: 0 0 auto;
+  background: conic-gradient(var(--color) calc(var(--p) * 1%), var(--line) 0);
+  animation: gauge-fill 1.2s ease-out both; }
+@keyframes gauge-fill { from { --p: 0; } to { --p: var(--target); } }
+.gauge-inner { width: 118px; height: 118px; border-radius: 50%; background: var(--card);
+  display: grid; place-items: center; text-align: center; }
+.gauge-num { font-family: "Space Grotesk", sans-serif; font-size: 1.9rem; font-weight: 700; }
+.gauge-label { color: var(--muted); font-size: .8rem; }
+
+.verdict { font-family: "Space Grotesk", sans-serif; font-size: 2.2rem; font-weight: 700; }
+.verdict.safe { color: var(--good); }
+.verdict.phishing { color: var(--bad); }
+.result-url { color: var(--muted); word-break: break-all; margin: .2rem 0 .6rem; }
+.chip { display: inline-block; padding: .25rem .7rem; border-radius: 999px; font-size: .85rem;
+  border: 1px solid var(--line); background: var(--card-2); margin: .15rem .3rem .15rem 0; }
+
+/* ---------- Feature cards ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .9rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  padding: 1rem 1.1rem; transition: transform .2s, border-color .2s; }
+.card:hover { transform: translateY(-4px); border-color: var(--blue); }
+.card.flag { border-left: 4px solid var(--warn); }
+.card.ok   { border-left: 4px solid var(--good); }
+.card-top { display: flex; justify-content: space-between; align-items: center; }
+.card-icon { font-size: 1.5rem; }
+.card-value { font-family: "Space Grotesk", sans-serif; font-size: 1.8rem; font-weight: 700; }
+.card-name { font-weight: 600; margin-top: .2rem; }
+.card-text { color: var(--muted); font-size: .88rem; margin-top: .3rem; }
+.tag { font-size: .75rem; padding: .15rem .55rem; border-radius: 999px; }
+.tag.flag { background: rgba(251,179,21,.15); color: var(--warn); }
+.tag.ok   { background: rgba(10,172,35,.15); color: #4fd364; }
+
+/* ---------- "How it works" timeline ---------- */
+.steps { border-left: 2px solid var(--line); margin-left: .8rem; padding-left: 1.6rem; }
+.step { position: relative; margin-bottom: 1.4rem; background: var(--card);
+  border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.2rem; }
+.step::before { content: attr(data-n); position: absolute; left: -2.55rem; top: 1rem;
+  width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--blue); color: white; font-weight: 700; font-size: .9rem; }
+.step-title { font-weight: 700; font-size: 1.05rem; }
+.step-text { color: var(--muted); }
+
+/* ---------- Model report ---------- */
+.matrix { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 6px; max-width: 560px; }
+.m-head b { display: block; color: var(--text); }
+.m-head { color: var(--muted); font-size: .85rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.m-cell { border-radius: 14px; padding: 1rem; text-align: center; cursor: default; }
+.m-cell.right { background: rgba(10,172,35,.18); border: 1px solid rgba(10,172,35,.5); }
+.m-cell.wrong { background: rgba(220,60,61,.18); border: 1px solid rgba(220,60,61,.5); }
+.m-num { font-family: "Space Grotesk", sans-serif; font-size: 1.6rem; font-weight: 700; }
+.m-text { font-size: .8rem; color: var(--muted); }
+
+.bars { max-width: 620px; }
+.bar-row { display: grid; grid-template-columns: 120px 1fr 54px; align-items: center; gap: .7rem; margin: .45rem 0; }
+.bar-name { color: var(--muted); font-size: .9rem; text-align: right; }
+.bar-track { height: 14px; }
+.bar { height: 100%; border-radius: 0 4px 4px 0; background: var(--blue); transform-origin: left; }
+.bar-row:hover .bar { filter: brightness(1.25); }
+.bar-val { font-size: .9rem; }
+
+/* ---------- Streamlit buttons and inputs ---------- */
+.stButton > button { border-radius: 999px; transition: transform .15s, box-shadow .15s; }
+.stButton > button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(51,140,237,.35); }
+.stTextInput input { font-size: 1.05rem; }
+
+.footer { color: var(--muted); text-align: center; font-size: .85rem; margin: 3rem 0 1rem; }
+
+/* ---------- Scroll animations ----------
+   Anything with class "reveal" (or a Streamlit container whose key starts
+   with "reveal") fades and slides in when it scrolls into view.
+   This uses CSS scroll-driven animations (Chrome, Edge). In other browsers
+   the content is simply shown without the animation. */
+@supports (animation-timeline: view()) {
+  .reveal, [class*="st-key-reveal"] {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+  .from-left  { animation-name: reveal-left; }
+  .from-right { animation-name: reveal-right; }
+
+  /* Feature-importance bars grow from 0 when you scroll to them */
+  .bar { animation: grow linear both; animation-timeline: view(); animation-range: entry 20% entry 100%; }
+}
+@keyframes reveal       { from { opacity: 0; transform: translateY(60px) scale(.96); } }
+@keyframes reveal-left  { from { opacity: 0; transform: translateX(-80px); } }
+@keyframes reveal-right { from { opacity: 0; transform: translateX(80px); } }
+@keyframes grow         { from { transform: scaleX(0); } }
+
+/* People who turn off motion in their system settings get no animations. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Small screens (phones) */
+@media (max-width: 600px) {
+  .hero { padding: 1.8rem 1.2rem; }
+  .hero-title { font-size: 2rem; }
+  .matrix { grid-template-columns: 80px 1fr 1fr; }
+  .bar-row { grid-template-columns: 90px 1fr 48px; }
+}

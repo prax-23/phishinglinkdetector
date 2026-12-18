@@ -60,5 +60,15 @@ for name, score in sorted(zip(FEATURE_NAMES, model.feature_importances_), key=la
     print(f"   {name:13} {score:.3f}")
 
 # 6. Save the trained model so app.py can use it.
-joblib.dump(model, MODEL_FILE)
+#    We also save the test results, so the app can show a "model report".
+saved = {
+    "model": model,
+    "accuracy": accuracy,
+    "confusion_matrix": matrix.tolist(),
+    "feature_importance": dict(zip(FEATURE_NAMES, model.feature_importances_.tolist())),
+    "train_size": len(X_train),
+    "test_size": len(X_test),
+    "total_urls": len(data),
+}
+joblib.dump(saved, MODEL_FILE)
 print(f"\nModel saved to {MODEL_FILE}")

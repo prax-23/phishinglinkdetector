@@ -14,6 +14,18 @@ streamlit run app.py
 `train.py` makes `model.pkl`. Then open the link that Streamlit shows
 (usually http://localhost:8501).
 
+## What the app has
+
+- Check any link, or tap one of 4 example links.
+- A big result card with an animated confidence ring.
+- 7 "clue" cards that show what the model looked at, with warning signs in yellow.
+- A history table of every link you checked (sortable).
+- "Play with the model": sliders to build a pretend URL and see the answer change live.
+- A model report: confusion matrix and which clues matter most.
+- Scroll animations: sections slide and fade in as you scroll (Chrome and Edge).
+
+Screenshots and a short scroll video are in the `screenshots/` folder.
+
 ## How it works (5 lines)
 
 1. `features.py` turns a URL into 7 numbers: length, dots, @, https, IP address, digits, hyphens.
