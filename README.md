@@ -31,6 +31,7 @@ results and viva answers. In short:
 - Check any link, or tap one of 4 example links.
 - A big result card with an animated confidence ring.
 - A "scan.log" terminal that types out the real scan, line by line.
+- The questions one decision tree asked about your link (a learned IF–THEN rule).
 - 7 "clue" cards that show what the model looked at, with warning signs in yellow.
 - A history table of every link you checked (sortable).
 - "Play with the model": sliders to build a pretend URL and see the answer change live.
@@ -39,6 +40,9 @@ results and viva answers. In short:
 - "AI concepts used": every syllabus concept with its file and real results (model comparison,
   backpropagation loss curve, K-Means groups, hill climbing path).
 - A model report: confusion matrix and which clues matter most.
+- "Project report & proof" (`report_page.py`): syllabus coverage table, data exploration, the data fix story,
+  the expert system knowledge base, a fuzzy logic playground, the real code of every AI file,
+  the saved run logs, limitations, viva practice cards, and downloads (report + proof pack zip).
 - Scroll animations (Chrome and Edge): the hooded hacker face in the background zooms in and turns red, then zooms back out, sections zoom in
   as they appear, and a dot timeline at the bottom fills up. Click a dot to jump to a section.
 

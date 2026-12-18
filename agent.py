@@ -52,6 +52,21 @@ class PhishingAgent:
         return {"url": url, "values": values,
                 "tokens": tokenize_url(url), "suspicious_words": suspicious_words(url)}
 
+    def tree_path(self, values, tree_number=0):
+        """EXPLANATION: the yes/no questions ONE tree of the forest asked for this URL,
+        from the top of the tree down to its answer (a learned IF-THEN rule)."""
+        tree = self.forest.estimators_[tree_number].tree_
+        node, steps = 0, []
+        while tree.children_left[node] != -1:            # -1 means we reached a leaf (an answer)
+            name = FEATURE_NAMES[tree.feature[node]]
+            limit = tree.threshold[node]
+            goes_left = values[name] <= limit
+            steps.append(f"Is {name} <= {limit:.1f}?  ({name} = {values[name]})  → {'yes' if goes_left else 'no'}")
+            node = tree.children_left[node] if goes_left else tree.children_right[node]
+        counts = tree.value[node][0]
+        answer = "PHISHING" if counts[1] > counts[0] else "SAFE"
+        return steps, answer
+
     def think(self, percept):
         """BRAIN: ask every AI technique for its opinion."""
         features = pd.DataFrame([percept["values"]], columns=FEATURE_NAMES)
@@ -66,6 +81,7 @@ class PhishingAgent:
             "expert": diagnose(percept["url"]),
             "signs": signs,
             "fuzzy": fuzzy_risk(forest_chance, len(signs)),
+            "tree_path": self.tree_path(percept["values"]),
         }
 
     def act(self, thoughts):

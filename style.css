@@ -87,12 +87,23 @@ html, body { background: linear-gradient(120deg, var(--bg-1), var(--bg-2)); }
   white-space: nowrap; opacity: 0; transition: opacity .2s; }
 .tl-dot:hover span { opacity: 1; }
 .tl-dot:hover { box-shadow: 0 0 0 6px rgba(0,230,118,.15); }
-.tl-dot.d0 { animation-range: 0% 4%; }
-.tl-dot.d1 { animation-range: 15% 20%; }
-.tl-dot.d2 { animation-range: 35% 40%; }
-.tl-dot.d3 { animation-range: 55% 60%; }
-.tl-dot.d4 { animation-range: 75% 80%; }
-.tl-dot.d5 { animation-range: 94% 100%; }
+/* Each dot follows its OWN section: it lights up when that section's title
+   reaches the middle of the screen (so it works however long the page is). */
+.stApp { timeline-scope: --s0, --s1, --s2, --s3, --s4, --s5, --s6; }
+#sec-top    { view-timeline: --s0 block; }
+#sec-check  { view-timeline: --s1 block; }
+#sec-play   { view-timeline: --s2 block; }
+#sec-ai     { view-timeline: --s3 block; }
+#sec-how    { view-timeline: --s4 block; }
+#sec-report { view-timeline: --s5 block; }
+#sec-proof  { view-timeline: --s6 block; }
+.tl-dot.d0 { animation-timeline: --s0; animation-range: cover 0% cover 1%; }
+.tl-dot.d1 { animation-timeline: --s1; animation-range: cover 48% cover 52%; }
+.tl-dot.d2 { animation-timeline: --s2; animation-range: cover 48% cover 52%; }
+.tl-dot.d3 { animation-timeline: --s3; animation-range: cover 48% cover 52%; }
+.tl-dot.d4 { animation-timeline: --s4; animation-range: cover 48% cover 52%; }
+.tl-dot.d5 { animation-timeline: --s5; animation-range: cover 48% cover 52%; }
+.tl-dot.d6 { animation-timeline: --s6; animation-range: cover 48% cover 52%; }
 @keyframes dot-on { to { background: var(--blue); border-color: var(--blue); scale: 1.25;
   box-shadow: 0 0 0 6px rgba(0,230,118,.18); } }
 
@@ -263,6 +274,29 @@ html, body { background: linear-gradient(120deg, var(--bg-1), var(--bg-2)); }
 .climb-step b { display: block; color: var(--good); font: 800 1rem "JetBrains Mono", monospace; }
 .climb-step:last-child { border-color: var(--good); box-shadow: 0 0 18px rgba(0,230,118,.3); }
 
+/* ---------- Project report & proof ---------- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+table.syllabus { width: 100%; border-collapse: collapse; font-size: .9rem; color: var(--text); }
+table.syllabus th { text-align: left; font: 700 .8rem "JetBrains Mono", monospace; color: var(--good);
+  padding: .7rem .9rem; border-bottom: 1px solid var(--line); background: rgba(0,230,118,.06); }
+table.syllabus td { padding: .55rem .9rem; border-bottom: 1px solid rgba(28,58,43,.6); vertical-align: top; }
+table.syllabus tr:last-child td { border-bottom: none; }
+table.syllabus tr:hover td { background: rgba(0,230,118,.05); }
+table.syllabus code { color: var(--good); background: none; font-size: .8rem; }
+table.syllabus.small { font-size: .85rem; border: 1px solid var(--line); border-radius: 12px; }
+.status { font: 700 .75rem "JetBrains Mono", monospace; padding: .15rem .55rem; border-radius: 999px; white-space: nowrap; }
+.status.yes { background: rgba(0,230,118,.15); color: var(--good); }
+.status.basic { background: rgba(251,179,21,.15); color: var(--warn); }
+.status.no { background: rgba(255,77,94,.12); color: var(--bad); }
+
+.cmp-row { display: grid; grid-template-columns: 110px 1fr 96px; gap: .6rem; align-items: center; margin: .45rem 0; }
+.cmp-bar { height: 7px; border-radius: 0 4px 4px 0; margin: 2px 0; transform-origin: left; animation: grow-bar 1s ease-out both; }
+.cmp-bar.s, .key.s { background: var(--good); }
+.cmp-bar.p, .key.p { background: var(--bad); }
+.key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin: 0 .2rem 0 .5rem; }
+.limit { color: var(--text); padding: .45rem 0; border-bottom: 1px dashed var(--line); }
+.limit:last-child { border-bottom: none; }
+
 /* ---------- Feature cards ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 1.1rem 1.2rem;
@@ -368,3 +402,8 @@ html, body { background: linear-gradient(120deg, var(--bg-1), var(--bg-2)); }
   .bars.wide .bar-row { grid-template-columns: 120px 1fr 52px; }
   .agent-arrow { rotate: 90deg; width: 100%; text-align: center; }
 }
+
+/* Code boxes and open/close cards get a solid background so text is easy to read. */
+[data-testid="stCode"] pre, .stCode pre { background: #010402 !important; border: 1px solid var(--line); border-radius: 14px; }
+[data-testid="stExpander"] details { background: rgba(10,19,15,.94); border-color: var(--line) !important; border-radius: 16px; }
+[data-testid="stSelectbox"] [data-baseweb="select"] > div { background: var(--card); }

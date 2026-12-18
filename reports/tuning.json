@@ -2,7 +2,7 @@
   "best": {
     "trees": 10,
     "depth": 16,
-    "accuracy": 0.9581786910473432
+    "accuracy": 0.9580881687335928
   },
   "path": [
     {
@@ -33,7 +33,7 @@
     {
       "trees": 10,
       "depth": 16,
-      "accuracy": 0.9581786910473432
+      "accuracy": 0.9580881687335928
     }
   ],
   "states_tested": 13,

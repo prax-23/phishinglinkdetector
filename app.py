@@ -14,6 +14,7 @@ import streamlit as st
 
 from agent import PEAS, load_agent
 from features import FEATURE_NAMES
+from report_page import show_report
 
 MODEL_FILE = "model.pkl"
 
@@ -116,7 +117,8 @@ st.html(f"""
   <a href="#sec-play"   class="tl-dot d2"><span>Play</span></a>
   <a href="#sec-ai"     class="tl-dot d3"><span>AI concepts</span></a>
   <a href="#sec-how"    class="tl-dot d4"><span>How</span></a>
-  <a href="#sec-report" class="tl-dot d5"><span>Report</span></a>
+  <a href="#sec-report" class="tl-dot d5"><span>Model report</span></a>
+  <a href="#sec-proof"  class="tl-dot d6"><span>Proof</span></a>
 </nav>
 <div class="hero" id="sec-top">
   <div class="hero-bar">
@@ -273,6 +275,20 @@ if st.session_state.checked and url:
       <div class="ai-text">Each square is one decision tree (red = phishing, green = safe).
         The confidence <b>{phishing_chance * 100:.1f}%</b> is the <b>average</b> of the trees' answers
         ("soft voting"), so it can differ a little from the plain vote count.</div>
+    </div>""")
+
+    # One tree's questions (a learned IF-THEN rule) - explanation
+    path_steps, path_answer = thoughts["tree_path"]
+    path_rows = path_steps + [f"=> tree 1 answers: {path_answer}"]
+    path_body = "".join(f'<div class="term-line" style="--i:{i}; --w:{len(r) + 1}ch">{html.escape(r)}</div>'
+                        for i, r in enumerate(path_rows))
+    st.html(f"""
+    <div class="ai-box reveal"><span class="unit">Unit 3 + 5 · Learned IF–THEN rules</span>
+      <div class="ai-title">🌳 The questions tree 1 asked about your link</div>
+      <div class="ai-text">A decision tree is a chain of yes/no questions the model learned from data.
+        Following them from the top gives a rule like <i>IF hyphens ≤ 3.5 AND has @ … THEN phishing</i>.</div>
+      <div class="terminal"><div class="term-bar"><span></span><span></span><span></span>
+        <b>tree_1_path.log</b></div>{path_body}</div>
     </div>""")
 
     # Second opinions: neural network, expert system, fuzzy logic
@@ -482,6 +498,9 @@ bars = "".join(
 st.html('<div class="section-title reveal" style="font-size:1.3rem">Which clues matter most?</div>'
         '<div class="section-sub reveal">How much the model used each clue (feature importance).</div>'
         f'<div class="bars reveal">{bars}</div>')
+
+# ---------------------------------------------------------------- 9. Project report & proof
+show_report(load_report)
 
 st.html('<div class="footer">🎓 Student project · The model only reads the URL text, '
         'not the real website. Always be careful with links, even if they show Safe.</div>')

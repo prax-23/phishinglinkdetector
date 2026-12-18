@@ -33,6 +33,7 @@ No other libraries.
 - `agent.py` - the intelligent agent (perceive, think, act) used by the app
 - `run_all.py` - runs every AI step in order and saves the proof in `reports/`
 - `AI_CONCEPTS_REPORT.md` - which syllabus AI concepts are used, where, and their results
+- `report_page.py` - the "Project report & proof" part of the website
 - `app.py` - the Streamlit app
 - `style.css` - the look and animations of the app (plain CSS)
 - `static/hacker.svg` - the hooded hacker (face made of green code) in the app background

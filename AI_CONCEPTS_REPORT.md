@@ -8,6 +8,9 @@ This report shows **which AI concepts from the syllabus are used**, **where they
 and **the real results** they produced. Every number here comes from running the code.
 The full printed output of every step is saved in the `reports/` folder (`*_output.txt`).
 
+**Everything in this report is also on the website**, in the "AI concepts used" and
+"Project report & proof" sections. You can also download this report and a proof pack (zip) there.
+
 To repeat everything yourself:
 
 ```bash
@@ -325,4 +328,5 @@ train in seconds and can explain themselves (feature importance).
 | `fuzzy_logic.py` | fuzzy risk level | Unit 4 |
 | `agent.py` | the intelligent agent (perceive, think, act) | Unit 1 |
 | `run_all.py` | runs everything in order and saves proof in `reports/` | – |
+| `report_page.py` | the report and proof part of the website | – |
 | `app.py`, `style.css` | the website (shows every concept live) | – |
