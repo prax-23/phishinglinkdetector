@@ -8,8 +8,8 @@ This report shows **which AI concepts from the syllabus are used**, **where they
 and **the real results** they produced. Every number here comes from running the code.
 The full printed output of every step is saved in the `reports/` folder (`*_output.txt`).
 
-**Everything in this report is also on the website**, in the "AI concepts used" and
-"Project report & proof" sections. You can also download this report and a proof pack (zip) there.
+Most of this report is also on the website, in the "AI concepts used" and
+"Project report & proof" sections. The viva answers and limitations are only in this file.
 
 To repeat everything yourself:
 

@@ -294,8 +294,6 @@ table.syllabus.small { font-size: .85rem; border: 1px solid var(--line); border-
 .cmp-bar.s, .key.s { background: var(--good); }
 .cmp-bar.p, .key.p { background: var(--bad); }
 .key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin: 0 .2rem 0 .5rem; }
-.limit { color: var(--text); padding: .45rem 0; border-bottom: 1px dashed var(--line); }
-.limit:last-child { border-bottom: none; }
 
 /* ---------- Feature cards ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }

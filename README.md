@@ -53,8 +53,7 @@ results and viva answers. In short:
   backpropagation loss curve, K-Means groups, hill climbing path).
 - A model report: confusion matrix and which clues matter most.
 - "Project report & proof" (`report_page.py`): syllabus coverage table, data exploration, the data fix story,
-  the expert system knowledge base, a fuzzy logic playground, the real code of every AI file,
-  the saved run logs, limitations, viva practice cards, and downloads (report + proof pack zip).
+  the expert system knowledge base, and a fuzzy logic playground.
 - Scroll animations (Chrome and Edge): the hooded hacker face in the background zooms in and turns red, then zooms back out, sections zoom in
   as they appear, and a dot timeline at the bottom fills up. Click a dot to jump to a section.
 
