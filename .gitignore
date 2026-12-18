@@ -1,0 +1,3 @@
+# The trained model is big (about 30 MB). Make it again with: python train.py
+model.pkl
+__pycache__/
