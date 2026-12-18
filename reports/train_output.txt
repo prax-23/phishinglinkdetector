@@ -1,0 +1,24 @@
+Loaded 55233 URLs
+   safe (0):     40378
+   phishing (1): 14855
+
+Training on 44186 URLs, testing on 11047 URLs
+Using settings from hill climbing: 10 trees, max depth 16
+
+Accuracy: 96.11%
+
+Confusion matrix:
+                    predicted safe   predicted phishing
+   real safe                  7931                  145
+   real phishing               285                 2686
+
+Feature importance (higher = used more):
+   length        0.489
+   hyphen_count  0.150
+   digit_count   0.140
+   has_https     0.105
+   dot_count     0.103
+   has_at        0.010
+   has_ip        0.002
+
+Model saved to model.pkl

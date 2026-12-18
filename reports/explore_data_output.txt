@@ -1,0 +1,28 @@
+Rows: 55233
+Safe (0): 40378   Phishing (1): 14855
+Missing values: 0   Duplicate URLs: 0
+
+Types of data:
+   length        numeric (count)
+   dot_count     numeric (count)
+   has_at        binary (0 or 1)
+   has_https     binary (0 or 1)
+   has_ip        binary (0 or 1)
+   digit_count   numeric (count)
+   hyphen_count  numeric (count)
+   label         categorical target (0 = safe, 1 = phishing)
+
+Average value of each feature:
+label           safe  phishing
+length        103.32     82.80
+dot_count       1.82      2.42
+has_at          0.00      0.04
+has_https       0.17      0.46
+has_ip          0.00      0.01
+digit_count    13.24     11.21
+hyphen_count    5.64      0.98
+
+URLs with 20 characters or less: {'safe': 2667, 'phishing': 249}
+(Before the fix this was 0 safe vs 249 phishing - a data quality problem.)
+
+Saved reports/data_exploration.json

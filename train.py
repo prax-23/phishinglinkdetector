@@ -2,6 +2,7 @@
 # This file trains the Phishing Link Detector.
 # Steps: read the data -> make features -> split 80/20 -> train -> test -> save.
 
+import json
 import os
 import sys
 
@@ -39,7 +40,14 @@ X_train, X_test, y_train, y_test = train_test_split(
 print(f"\nTraining on {len(X_train)} URLs, testing on {len(X_test)} URLs")
 
 # 4. Train a Random Forest (many decision trees that vote together).
-model = RandomForestClassifier(n_estimators=100, random_state=42)
+#    If tune_model.py has run, use the best settings its hill climbing search found.
+trees, depth = 100, None
+if os.path.exists("reports/tuning.json"):
+    with open("reports/tuning.json") as f:
+        best = json.load(f)["best"]
+    trees, depth = best["trees"], best["depth"]
+    print(f"Using settings from hill climbing: {trees} trees, max depth {depth}")
+model = RandomForestClassifier(n_estimators=trees, max_depth=depth, random_state=42)
 model.fit(X_train, y_train)
 
 # 5. Test the model on URLs it has never seen.
@@ -69,6 +77,8 @@ saved = {
     "train_size": len(X_train),
     "test_size": len(X_test),
     "total_urls": len(data),
+    "trees": trees,
+    "max_depth": depth,
 }
 joblib.dump(saved, MODEL_FILE)
 print(f"\nModel saved to {MODEL_FILE}")

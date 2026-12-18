@@ -1,0 +1,75 @@
+{
+  "k": 4,
+  "inertia": {
+    "1": 386631.0000000006,
+    "2": 318699.2098836539,
+    "3": 259124.13621715293,
+    "4": 204257.86364178764,
+    "5": 150393.39749738577,
+    "6": 117767.3038292434,
+    "7": 87208.83028624843,
+    "8": 74204.45105697587
+  },
+  "clusters": [
+    {
+      "cluster": 0,
+      "size": 4826,
+      "phishing_percent": 29.5,
+      "feature_means": {
+        "length": 222.84,
+        "dot_count": 5.33,
+        "has_at": 0.01,
+        "has_https": 0.21,
+        "has_ip": 0.0,
+        "digit_count": 61.52,
+        "hyphen_count": 1.92
+      },
+      "example": "http://extratorrent.cc/torrent/4190820/Vatre.Ivanjske.2014.E137.WEBDL.x264.mp4.html"
+    },
+    {
+      "cluster": 1,
+      "size": 37376,
+      "phishing_percent": 18.8,
+      "feature_means": {
+        "length": 96.85,
+        "dot_count": 1.63,
+        "has_at": 0.0,
+        "has_https": 0.0,
+        "has_ip": 0.0,
+        "digit_count": 9.49,
+        "hyphen_count": 5.81
+      },
+      "example": "http://1337x.to/torrent/1048648/American-Sniper-2014-MD-iTALiAN-DVDSCR-X264-BST-MT/"
+    },
+    {
+      "cluster": 2,
+      "size": 12812,
+      "phishing_percent": 48.4,
+      "feature_means": {
+        "length": 53.7,
+        "dot_count": 1.72,
+        "has_at": 0.06,
+        "has_https": 0.98,
+        "has_ip": 0.0,
+        "digit_count": 3.54,
+        "hyphen_count": 1.21
+      },
+      "example": "https://500px.com/lesphotography/sets/kawartha_highlands_provincial_park_agate_lake"
+    },
+    {
+      "cluster": 3,
+      "size": 219,
+      "phishing_percent": 85.8,
+      "feature_means": {
+        "length": 84.25,
+        "dot_count": 4.75,
+        "has_at": 0.01,
+        "has_https": 0.04,
+        "has_ip": 1.0,
+        "digit_count": 19.25,
+        "hyphen_count": 0.54
+      },
+      "example": "http://mixi.jp/static/js/lib/prototype-effects-1.6.0.2-1.8.1-compress.js?1428372075"
+    }
+  ]
+}

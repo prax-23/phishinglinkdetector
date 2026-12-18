@@ -7,12 +7,23 @@ with a confidence in percent.
 
 ```bash
 pip install -r requirements.txt
-python train.py
+python run_all.py
 streamlit run app.py
 ```
 
-`train.py` makes `model.pkl`. Then open the link that Streamlit shows
-(usually http://localhost:8501).
+`run_all.py` runs every AI step in order (about 25 seconds) and saves the proof of each
+step in `reports/`. Then open the link that Streamlit shows (usually http://localhost:8501).
+
+## AI concepts used
+
+See **[AI_CONCEPTS_REPORT.md](AI_CONCEPTS_REPORT.md)** for the full list with code locations,
+results and viva answers. In short:
+
+- Unit 1: intelligent agent with PEAS (`agent.py`), NLP tokenization (`nlp.py`)
+- Unit 2: hill climbing search for the best model settings (`tune_model.py`)
+- Units 3 + 4: expert system with forward and backward chaining, default reasoning (`expert_system.py`), fuzzy logic (`fuzzy_logic.py`)
+- Unit 5: data types and quality (`explore_data.py`), supervised learning (`train.py`), unsupervised K-Means (`clustering.py`)
+- Unit 6: perceptron and multilayer perceptron with backpropagation (`neural_network.py`)
 
 ## What the app has
 
@@ -23,6 +34,10 @@ streamlit run app.py
 - 7 "clue" cards that show what the model looked at, with warning signs in yellow.
 - A history table of every link you checked (sortable).
 - "Play with the model": sliders to build a pretend URL and see the answer change live.
+- "The AI behind this answer": the agent cycle, NLP tokens, every tree's vote, the neural network,
+  expert system and fuzzy logic opinions, and live forward and backward chaining traces.
+- "AI concepts used": every syllabus concept with its file and real results (model comparison,
+  backpropagation loss curve, K-Means groups, hill climbing path).
 - A model report: confusion matrix and which clues matter most.
 - Scroll animations (Chrome and Edge): the hooded hacker face in the background zooms in and turns red, then zooms back out, sections zoom in
   as they appear, and a dot timeline at the bottom fills up. Click a dot to jump to a section.
@@ -33,13 +48,15 @@ Screenshots and a short scroll video are in the `screenshots/` folder.
 
 1. `features.py` turns a URL into 7 numbers: length, dots, @, https, IP address, digits, hyphens.
 2. `train.py` does this for 55,233 real URLs in `data/urls.csv` (0 = safe, 1 = phishing).
-3. It trains a Random Forest on 80% of the URLs and tests it on the other 20%.
+3. It trains a Random Forest (settings found by hill climbing) on 80% of the URLs and tests it on the other 20%.
 4. The trained model is saved as `model.pkl`.
 5. `app.py` loads the model, makes the 7 numbers for your URL, and shows the answer.
 
 ## Results
 
-- Test accuracy: **96.13%** (on 11,047 URLs the model never saw).
+- Test accuracy: **96.11%** (on 11,047 URLs the model never saw).
+- Compared on the same test URLs: Decision Tree 95.58%, MLP neural network 94.57%, Perceptron 71.33%.
+  The rule-only expert system scored 76.57%.
 - `https://google.com` → Safe (99.3%). `http://192.168.1.1/login@bank` → Phishing (100%).
 - Data sources are listed in `data/SOURCE.md`.
 

@@ -1,0 +1,99 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "if": [
+        "has_ip"
+      ],
+      "then": "raw_ip_server",
+      "logic": "HasIP(x) → RawIPServer(x)"
+    },
+    {
+      "id": "R2",
+      "if": [
+        "has_at"
+      ],
+      "then": "hidden_host",
+      "logic": "HasAt(x) → HiddenHost(x)"
+    },
+    {
+      "id": "R3",
+      "if": [
+        "no_https"
+      ],
+      "then": "not_encrypted",
+      "logic": "¬HTTPS(x) → NotEncrypted(x)"
+    },
+    {
+      "id": "R4",
+      "if": [
+        "has_scary_words"
+      ],
+      "then": "social_engineering",
+      "logic": "ScaryWords(x) → SocialEngineering(x)"
+    },
+    {
+      "id": "R5",
+      "if": [
+        "many_dots"
+      ],
+      "then": "fake_subdomains",
+      "logic": "Dots(x) ≥ 4 → FakeSubdomains(x)"
+    },
+    {
+      "id": "R6",
+      "if": [
+        "raw_ip_server",
+        "not_encrypted"
+      ],
+      "then": "suspicious_server",
+      "logic": "RawIPServer(x) ∧ NotEncrypted(x) → SuspiciousServer(x)"
+    },
+    {
+      "id": "R7",
+      "if": [
+        "hidden_host"
+      ],
+      "then": "deceptive_url",
+      "logic": "HiddenHost(x) → DeceptiveURL(x)"
+    },
+    {
+      "id": "R8",
+      "if": [
+        "social_engineering",
+        "not_encrypted"
+      ],
+      "then": "deceptive_url",
+      "logic": "SocialEngineering(x) ∧ NotEncrypted(x) → DeceptiveURL(x)"
+    },
+    {
+      "id": "R9",
+      "if": [
+        "fake_subdomains",
+        "social_engineering"
+      ],
+      "then": "deceptive_url",
+      "logic": "FakeSubdomains(x) ∧ SocialEngineering(x) → DeceptiveURL(x)"
+    },
+    {
+      "id": "R10",
+      "if": [
+        "suspicious_server"
+      ],
+      "then": "PHISHING",
+      "logic": "SuspiciousServer(x) → Phishing(x)"
+    },
+    {
+      "id": "R11",
+      "if": [
+        "deceptive_url"
+      ],
+      "then": "PHISHING",
+      "logic": "DeceptiveURL(x) → Phishing(x)"
+    }
+  ],
+  "accuracy": 0.7656654536237394,
+  "phishing_caught": 2910,
+  "phishing_total": 14855,
+  "false_alarms": 998
+}

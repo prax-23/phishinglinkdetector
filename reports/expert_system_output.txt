@@ -1,0 +1,19 @@
+https://google.com
+   facts:   []
+   forward: []
+   verdict: SAFE (by default) 
+
+http://192.168.1.1/login@bank
+   facts:   ['has_ip', 'has_at', 'no_https', 'has_scary_words']
+   forward: ['R1: has_ip → raw_ip_server', 'R2: has_at → hidden_host', 'R3: no_https → not_encrypted', 'R6: raw_ip_server AND not_encrypted → suspicious_server', 'R4: has_scary_words → social_engineering', 'R8: social_engineering AND not_encrypted → deceptive_url', 'R10: suspicious_server → PHISHING']
+   verdict: PHISHING 
+
+http://paypal-secure-login-verify.com/account
+   facts:   ['no_https', 'has_scary_words']
+   forward: ['R3: no_https → not_encrypted', 'R4: has_scary_words → social_engineering', 'R8: social_engineering AND not_encrypted → deceptive_url', 'R11: deceptive_url → PHISHING']
+   verdict: PHISHING 
+
+Expert system on all 55233 URLs: accuracy 76.57%
+   phishing caught: 2910 of 14855,  false alarms: 998
+   (The ML model learns patterns humans did not write as rules, so it scores higher.)
+Saved reports/expert_system.json

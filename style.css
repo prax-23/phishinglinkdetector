@@ -88,10 +88,11 @@ html, body { background: linear-gradient(120deg, var(--bg-1), var(--bg-2)); }
 .tl-dot:hover span { opacity: 1; }
 .tl-dot:hover { box-shadow: 0 0 0 6px rgba(0,230,118,.15); }
 .tl-dot.d0 { animation-range: 0% 4%; }
-.tl-dot.d1 { animation-range: 20% 26%; }
-.tl-dot.d2 { animation-range: 45% 51%; }
-.tl-dot.d3 { animation-range: 70% 76%; }
-.tl-dot.d4 { animation-range: 94% 100%; }
+.tl-dot.d1 { animation-range: 15% 20%; }
+.tl-dot.d2 { animation-range: 35% 40%; }
+.tl-dot.d3 { animation-range: 55% 60%; }
+.tl-dot.d4 { animation-range: 75% 80%; }
+.tl-dot.d5 { animation-range: 94% 100%; }
 @keyframes dot-on { to { background: var(--blue); border-color: var(--blue); scale: 1.25;
   box-shadow: 0 0 0 6px rgba(0,230,118,.18); } }
 
@@ -204,6 +205,64 @@ html, body { background: linear-gradient(120deg, var(--bg-1), var(--bg-2)); }
 .term-line.final { font-weight: 800; }
 .term-line.final.phishing { color: var(--bad); }
 
+/* ---------- AI sections ("The AI behind this answer" and "AI concepts used") ---------- */
+.ai-box { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 1.2rem 1.3rem;
+  margin-bottom: 1rem; box-shadow: 0 8px 24px rgba(0,230,118,.08); }
+.unit { display: inline-block; font: 700 .72rem "JetBrains Mono", monospace; letter-spacing: .5px;
+  padding: .2rem .6rem; border-radius: 999px; background: rgba(0,230,118,.12); color: var(--good);
+  margin-bottom: .5rem; }
+.ai-title { font: 800 1.15rem "JetBrains Mono", monospace; color: var(--text); margin-bottom: .4rem; }
+.ai-text, .ai-sub { color: var(--muted); font-size: .92rem; margin-top: .3rem; }
+.ai-sub { margin-top: .9rem; }
+.ai-big { font: 800 1.6rem "JetBrains Mono", monospace; color: var(--text); margin: .3rem 0; }
+.ai-big.bad { color: var(--bad); }
+.ai-big.good { color: var(--good); }
+.ai-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.ai-grid .ai-box { margin-bottom: 0; }
+
+.agent-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: .6rem; margin-top: .6rem; }
+.agent-step { flex: 1 1 180px; background: var(--blue-soft); border-radius: 16px; padding: .8rem 1rem;
+  color: var(--text); font-size: .9rem; }
+.agent-arrow { align-self: center; color: var(--good); font-size: 1.4rem; animation: nudge 1.2s ease-in-out infinite; }
+@keyframes nudge { 50% { translate: 5px 0; } }
+
+.tokens { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .5rem; }
+.tok { font: 500 .85rem "JetBrains Mono", monospace; padding: .2rem .55rem; border-radius: 8px;
+  background: var(--blue-soft); color: var(--text); }
+.tok.bad { background: rgba(255,77,94,.18); color: var(--bad); outline: 1px solid var(--bad); }
+
+/* One small square per decision tree. They pop in one after another. */
+.votes { display: flex; flex-wrap: wrap; gap: 6px; margin: .6rem 0; }
+.vote { width: 26px; height: 26px; border-radius: 6px; animation: pop .4s ease-out both; }
+.vote { animation-delay: calc(var(--d, 0) * 1s); }
+.vote.p { background: var(--bad); box-shadow: 0 0 10px rgba(255,77,94,.5); }
+.vote.s { background: var(--good); box-shadow: 0 0 10px rgba(0,230,118,.4); }
+
+.fz-row { display: grid; grid-template-columns: 70px 1fr 40px; gap: .5rem; align-items: center;
+  font: 500 .8rem "JetBrains Mono", monospace; color: var(--muted); margin: .3rem 0; }
+.fz-track { height: 10px; background: var(--blue-soft); border-radius: 999px; overflow: hidden; }
+.fz-bar { height: 100%; border-radius: 999px; transform-origin: left; animation: grow-bar 1s ease-out both; }
+.fz-bar.low { background: var(--good); }
+.fz-bar.medium { background: var(--warn); }
+.fz-bar.high { background: var(--bad); }
+@keyframes grow-bar { from { transform: scaleX(0); } }
+
+.concepts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.concept { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 1rem 1.1rem;
+  display: flex; flex-direction: column; transition: translate .2s, border-color .2s; }
+.concept:hover { translate: 0 -4px; border-color: var(--good); }
+.concept code { margin-top: auto; padding-top: .7rem; color: var(--good); background: none; font-size: .82rem; }
+
+.bars.wide { max-width: none; }
+.bars.wide .bar-row { grid-template-columns: 230px 1fr 60px; }
+
+.climb { display: flex; flex-wrap: wrap; gap: .6rem; align-items: flex-end; }
+.climb-step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .6rem .8rem;
+  text-align: center; color: var(--muted); font-size: .8rem; position: relative;
+  margin-bottom: calc(var(--i) * 10px); animation: rise .5s ease-out both; animation-delay: calc(var(--i) * .15s); }
+.climb-step b { display: block; color: var(--good); font: 800 1rem "JetBrains Mono", monospace; }
+.climb-step:last-child { border-color: var(--good); box-shadow: 0 0 18px rgba(0,230,118,.3); }
+
 /* ---------- Feature cards ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 1.1rem 1.2rem;
@@ -306,4 +365,6 @@ html, body { background: linear-gradient(120deg, var(--bg-1), var(--bg-2)); }
   .timeline { height: 46px; bottom: 10px; }
   .matrix { grid-template-columns: 80px 1fr 1fr; }
   .bar-row { grid-template-columns: 90px 1fr 48px; }
+  .bars.wide .bar-row { grid-template-columns: 120px 1fr 52px; }
+  .agent-arrow { rotate: 90deg; width: 100%; text-align: center; }
 }

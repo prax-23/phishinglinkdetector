@@ -1,0 +1,5 @@
+chance=0.01, signs=0 -> risk  10.0 LOW     memberships {'LOW': 0.98, 'MEDIUM': 0.0, 'HIGH': 0.0}
+chance=0.35, signs=1 -> risk  35.0 MEDIUM  memberships {'LOW': 0.3, 'MEDIUM': 0.5, 'HIGH': 0.0}
+chance=0.55, signs=2 -> risk  54.3 MEDIUM  memberships {'LOW': 0.0, 'MEDIUM': 0.83, 'HIGH': 0.1}
+chance=0.97, signs=4 -> risk  90.0 HIGH    memberships {'LOW': 0.0, 'MEDIUM': 0.0, 'HIGH': 0.94}
+chance=1.00, signs=1 -> risk  90.0 HIGH    memberships {'LOW': 0.0, 'MEDIUM': 0.0, 'HIGH': 1.0}
