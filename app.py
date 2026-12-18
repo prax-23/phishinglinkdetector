@@ -84,6 +84,8 @@ def predict(url):
 accuracy = saved["accuracy"] * 100
 st.html(f"""
 <div class="scroll-bar"></div>
+<div class="bg"><div class="bg-grid"></div><div class="ring"></div>
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
 <div class="hero">
   <span class="hero-icon">🛡️</span>
   <div class="hero-title">Phishing Link Detector</div>

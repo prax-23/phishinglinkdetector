@@ -31,9 +31,53 @@ h1, h2, h3, .hero-title, .section-title { font-family: "Space Grotesk", sans-ser
   background: linear-gradient(90deg, var(--blue), var(--good));
   transform-origin: left; transform: scaleX(0);
   animation: fill-bar linear both;
-  animation-timeline: scroll(nearest);
+  animation-timeline: --page;
 }
 @keyframes fill-bar { to { transform: scaleX(1); } }
+
+/* ---------- Zooming background ----------
+   The page scrolls inside Streamlit's main box (.stMain).
+   We give that scroll a name (--page), so other things can follow it. */
+.stMain, [data-testid="stMain"] { scroll-timeline: --page block; }
+.stApp, .stMain, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background: transparent; }
+html, body { background: var(--bg); }
+
+/* The background layer stays still behind the page (position: fixed). */
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+
+/* A glowing grid. While you scroll down it zooms IN, then back OUT at the end. */
+.bg-grid {
+  position: absolute; inset: -20%;
+  background-image:
+    linear-gradient(rgba(51,140,237,.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(51,140,237,.10) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(circle at center, black 0%, transparent 70%);
+  animation: zoom-grid linear both;
+  animation-timeline: --page;
+}
+@keyframes zoom-grid {
+  0%   { transform: scale(1)   rotate(0deg); }
+  50%  { transform: scale(1.8) rotate(8deg); }
+  100% { transform: scale(1)   rotate(0deg); }
+}
+
+/* Soft coloured lights. Each one zooms and moves at its own speed (parallax). */
+.orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55;
+  animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --page; }
+.orb.o1 { width: 420px; height: 420px; left: -80px;  top: 10%;  background: #1d4fb8; animation-name: orb-1; }
+.orb.o2 { width: 360px; height: 360px; right: -60px; top: 45%;  background: #7a1f6e; animation-name: orb-2; }
+.orb.o3 { width: 300px; height: 300px; left: 35%;    top: 70%;  background: #0b7a5a; animation-name: orb-3; }
+@keyframes orb-1 { 50% { transform: scale(1.7) translate(120px, 80px); } }
+@keyframes orb-2 { 50% { transform: scale(.6)  translate(-140px, -60px); } }
+@keyframes orb-3 { 50% { transform: scale(2)   translate(-60px, -200px); } }
+
+/* A big ring in the middle, like a radar, that zooms OUT as you scroll. */
+.ring { position: absolute; left: 50%; top: 50%; width: 700px; height: 700px; margin: -350px 0 0 -350px;
+  border-radius: 50%; border: 1px solid rgba(51,140,237,.18);
+  box-shadow: 0 0 0 80px rgba(51,140,237,.03), 0 0 0 160px rgba(51,140,237,.02);
+  animation: zoom-ring linear both; animation-timeline: --page; }
+@keyframes zoom-ring { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(2.6); opacity: 0; } }
 
 /* ---------- Hero (top of the page) ---------- */
 .hero {
