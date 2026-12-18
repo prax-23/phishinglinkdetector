@@ -1,15 +1,15 @@
-# Streamlit theme: a soft lavender look with bold blue.
+# Streamlit theme: dark "hacker" look with neon green.
 [theme]
-base = "light"
-primaryColor = "#3d3dfa"
-backgroundColor = "#ece8ff"
-secondaryBackgroundColor = "#ffffff"
-textColor = "#1e1b4b"
+base = "dark"
+primaryColor = "#00e676"
+backgroundColor = "#020604"
+secondaryBackgroundColor = "#0a130f"
+textColor = "#d8ffe9"
 
 [browser]
 # Do not send usage statistics.
 gatherUsageStats = false
 
 [server]
-# Lets the app use files in the "static" folder (the globe picture).
+# Lets the app use files in the "static" folder (the hacker face picture).
 enableStaticServing = true

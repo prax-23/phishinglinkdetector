@@ -16,13 +16,14 @@ streamlit run app.py
 
 ## What the app has
 
+- A dark "hacker" theme with falling green code.
 - Check any link, or tap one of 4 example links.
 - A big result card with an animated confidence ring.
 - 7 "clue" cards that show what the model looked at, with warning signs in yellow.
 - A history table of every link you checked (sortable).
 - "Play with the model": sliders to build a pretend URL and see the answer change live.
 - A model report: confusion matrix and which clues matter most.
-- Scroll animations (Chrome and Edge): the background globe zooms in and out, sections zoom in
+- Scroll animations (Chrome and Edge): the hooded hacker face in the background zooms in and turns red, then zooms back out, sections zoom in
   as they appear, and a dot timeline at the bottom fills up. Click a dot to jump to a section.
 
 Screenshots and a short scroll video are in the `screenshots/` folder.

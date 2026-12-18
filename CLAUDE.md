@@ -25,8 +25,8 @@ No other libraries.
 - `train.py` - trains the model and saves `model.pkl`
 - `app.py` - the Streamlit app
 - `style.css` - the look and animations of the app (plain CSS)
-- `static/globe.svg` - the globe picture in the app background
-- `.streamlit/config.toml` - the app's lavender theme
+- `static/hacker.svg` - the hooded hacker face in the app background
+- `.streamlit/config.toml` - the app's dark theme
 - `requirements.txt` - the libraries to install
 - `README.md` - what the project does and how to run it
 

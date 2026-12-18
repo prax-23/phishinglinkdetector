@@ -4,6 +4,7 @@
 # The look and the animations are in style.css.
 
 import os
+import random
 
 import joblib
 import pandas as pd
@@ -82,11 +83,20 @@ def predict(url):
 
 # ---------------------------------------------------------------- 1. Hero
 accuracy = saved["accuracy"] * 100
+
+# Green "code rain" for the background: 24 columns of 0s and 1s that fall down.
+# A fixed seed makes the columns look the same every time (it is only decoration).
+rain_maker = random.Random(7)
+code_rain = "".join(
+    f'<span class="rain" style="left:{i * 4.2:.1f}%; animation-duration:{7 + i % 6}s; '
+    f'animation-delay:-{i % 5}s">{"".join(rain_maker.choice("01") for _ in range(45))}</span>'
+    for i in range(24)
+)
 st.html(f"""
 <div class="bg">
-  <div class="globe"></div>
-  <span class="tri t1"></span><span class="tri t2"></span><span class="tri t3"></span>
-  <span class="tri t4"></span><span class="tri t5"></span>
+  {code_rain}
+  <div class="hacker"></div>
+  <div class="scanlines"></div>
 </div>
 <nav class="timeline" aria-label="Sections">
   <div class="tl-line"><div class="tl-fill"></div></div>
@@ -99,11 +109,11 @@ st.html(f"""
 <div class="hero" id="sec-top">
   <div class="hero-bar">
     <div class="brand"><div class="brand-big">PHISH<span>GUARD</span></div>
-      <div class="brand-small">for <i>safe links</i></div></div>
-    <div class="hero-actions"><span class="badge-round">AI</span>
-      <a class="pill" href="#sec-check">Check a link <i>now</i></a></div>
+      <div class="brand-small">&gt; scan before you click<span class="cursor">_</span></div></div>
+    <div class="hero-actions"><span class="badge-round">&gt;_</span>
+      <a class="pill" href="#sec-check">Scan a link <i>now</i></a></div>
   </div>
-  <div class="hero-title">Is this link <span class="hl">safe</span>,<br>or is it <span class="hl bad">phishing</span>?</div>
+  <div class="hero-title">Is this link <span class="hl">safe</span>,<br>or is it <span class="hl bad glitch" data-text="phishing">phishing</span>?</div>
   <div class="hero-sub">Paste any link. A Random Forest model checks 7 clues in the URL
   and tells you the answer with a confidence score.</div>
   <div class="stats">

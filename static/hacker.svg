@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440">
+  <!-- The background "hacker face" for app.py: a hooded figure with glowing eyes.
+       Drawn by hand for this project, no outside images. -->
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f1a14"/>
+      <stop offset="1" stop-color="#050807"/>
+    </linearGradient>
+    <clipPath id="faceClip"><ellipse cx="200" cy="205" rx="92" ry="112"/></clipPath>
+  </defs>
+  <style>
+    .edge  { fill: none; stroke: #00e676; stroke-width: 2; opacity: .55; }
+    .eye   { fill: #00ff9c; animation: blink 5s infinite; transform-origin: 200px 190px; }
+    .mouth { fill: none; stroke: #00ff9c; stroke-width: 2.5; stroke-dasharray: 4 5; opacity: .8; }
+    .code  { fill: #00e676; font: 12px monospace; opacity: .35; }
+    .scan  { fill: rgba(0,255,156,.18); animation: scan 3.5s linear infinite; }
+    @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+    @keyframes scan  { from { transform: translateY(-130px); } to { transform: translateY(130px); } }
+  </style>
+
+  <!-- shoulders -->
+  <path d="M40,440 C50,370 110,345 150,338 L250,338 C290,345 350,370 360,440 Z" fill="url(#hood)"/>
+  <path d="M40,440 C50,370 110,345 150,338 L250,338 C290,345 350,370 360,440" class="edge"/>
+
+  <!-- hood -->
+  <path d="M200,28 C112,28 70,105 66,190 C62,270 92,330 150,350 L250,350 C308,330 338,270 334,190
+           C330,105 288,28 200,28 Z" fill="url(#hood)"/>
+  <path d="M200,28 C112,28 70,105 66,190 C62,270 92,330 150,350 L250,350 C308,330 338,270 334,190
+           C330,105 288,28 200,28 Z" class="edge"/>
+
+  <!-- dark face inside the hood -->
+  <ellipse cx="200" cy="205" rx="92" ry="112" fill="#000"/>
+  <g clip-path="url(#faceClip)">
+    <text x="112" y="120" class="code">01101 1001</text>
+    <text x="120" y="270" class="code">http://??</text>
+    <text x="210" y="300" class="code">0x1F4</text>
+    <rect x="100" y="200" width="200" height="6" class="scan"/>
+  </g>
+
+  <!-- glowing eyes -->
+  <g filter="url(#glow)">
+    <path d="M140,182 L188,192 L183,204 L146,198 Z" class="eye"/>
+    <path d="M260,182 L212,192 L217,204 L254,198 Z" class="eye"/>
+  </g>
+
+  <!-- a thin smile made of dashes -->
+  <path d="M158,262 Q200,288 242,262" class="mouth" filter="url(#glow)"/>
+</svg>
