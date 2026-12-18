@@ -14,6 +14,18 @@ streamlit run app.py
 `run_all.py` runs every AI step in order (about 25 seconds) and saves the proof of each
 step in `reports/`. Then open the link that Streamlit shows (usually http://localhost:8501).
 
+## Put it online (free)
+
+The trained models (`model.pkl`, `nn_model.pkl`) are saved in this repo, so the app runs without training first.
+
+1. Go to https://share.streamlit.io and sign in with GitHub.
+2. Click **Create app** and pick this repository.
+3. Set the branch (`main` after the pull request is merged) and the main file `app.py`.
+4. Click **Deploy**. After 2–3 minutes you get a link like `https://<name>.streamlit.app`.
+
+`requirements.txt` pins the library versions, so the online server loads the same models that were trained here.
+Use Chrome or Edge to see the scroll animations.
+
 ## AI concepts used
 
 See **[AI_CONCEPTS_REPORT.md](AI_CONCEPTS_REPORT.md)** for the full list with code locations,

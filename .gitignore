@@ -1,4 +1,4 @@
-# The trained model is big (about 30 MB). Make it again with: python train.py
-model.pkl
+# model.pkl and nn_model.pkl ARE saved in Git (they are small, about 2.5 MB),
+# so the online app (Streamlit Community Cloud) works without training first.
+# To make them again: python run_all.py
 __pycache__/
-nn_model.pkl
